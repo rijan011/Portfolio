@@ -30,9 +30,9 @@ export default function WorkPage() {
 
       <section aria-label="Recorded projects" className="px-4 sm:px-8">
         <ul className="mx-auto grid max-w-7xl gap-x-10 gap-y-20 md:grid-cols-2">
-          {recorded.map((p) => (
+          {recorded.map((p, i) => (
             <li key={p.slug} className="min-w-0">
-              <WorkCard p={p} headingLevel="h2" />
+              <WorkCard p={p} headingLevel="h2" priority={i < 2} />
             </li>
           ))}
         </ul>

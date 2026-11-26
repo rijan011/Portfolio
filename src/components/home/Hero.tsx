@@ -85,8 +85,6 @@ export function Hero() {
     const v = videoRef.current;
     if (!v || !isDesktop()) return;
 
-    // On a normal connection the whole clip buffers during the intro; data-saver users only
-    // fetch metadata and the clip downloads when it starts playing.
     // Slow mobile data / Data Saver: keep the still poster and never download the clip.
     if (isSlowConnection()) {
       skipVideo.current = true;
@@ -94,8 +92,14 @@ export function Hero() {
       setNoVideo(true);
       return;
     }
-    v.preload = "auto";
-    v.load();
+    // Buffer the clip once the page itself has finished loading, so it never competes with
+    // the HTML, fonts, scripts and poster. The intro gives it ~2s before the video opens.
+    const buffer = () => {
+      v.preload = "auto";
+      v.load();
+    };
+    if (document.readyState === "complete") buffer();
+    else window.addEventListener("load", buffer, { once: true });
 
     const tryPlay = () => playVideo();
     const onEnded = () => {
@@ -122,6 +126,7 @@ export function Hero() {
     window.addEventListener("keydown", onUserGesture, { once: true, passive: true });
 
     return () => {
+      window.removeEventListener("load", buffer);
       v.removeEventListener("ended", onEnded);
       v.removeEventListener("loadedmetadata", tryPlay);
       v.removeEventListener("canplay", tryPlay);

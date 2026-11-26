@@ -3,12 +3,12 @@ import type { Project } from "@/content/projects";
 import { SitePreview } from "./SitePreview";
 
 /** A project with its live scroll-through recording, title, stack and links. */
-export function WorkCard({ p, headingLevel = "h3" }: { p: Project; headingLevel?: "h2" | "h3" }) {
+export function WorkCard({ p, headingLevel = "h3", priority = false }: { p: Project; headingLevel?: "h2" | "h3"; priority?: boolean }) {
   const H = headingLevel;
   return (
     <article className="group min-w-0">
       {p.preview && (
-        <SitePreview title={p.title} src={p.preview.desktop} poster={p.preview.poster} url={p.url} label={p.preview.label} href={`/work/${p.slug}`} />
+        <SitePreview title={p.title} src={p.preview.desktop} poster={p.preview.poster} url={p.url} label={p.preview.label} href={`/work/${p.slug}`} priority={priority} />
       )}
       <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
         <H className="text-xl">

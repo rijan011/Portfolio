@@ -65,14 +65,21 @@ export function MobileHero() {
       return;
     }
     // Buffer the small phone clip during the intro so it is ready when the video opens.
-    v.preload = "auto";
-    v.load();
+    // Buffer the clip once the page itself has finished loading, so it never competes with
+    // the HTML, fonts, scripts and poster. The intro gives it ~2s before the video opens.
+    const buffer = () => {
+      v.preload = "auto";
+      v.load();
+    };
+    if (document.readyState === "complete") buffer();
+    else window.addEventListener("load", buffer, { once: true });
     const onEnded = () => (videoEnded.current = true);
     const onGesture = () => playVideo();
     v.addEventListener("ended", onEnded);
     window.addEventListener("touchstart", onGesture, { once: true, passive: true });
     playVideo();
     return () => {
+      window.removeEventListener("load", buffer);
       v.removeEventListener("ended", onEnded);
       window.removeEventListener("touchstart", onGesture);
     };

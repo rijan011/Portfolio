@@ -77,7 +77,7 @@ export default async function CaseStudy({ params }: Props) {
       {p.preview && (
         <section aria-label={`${p.title} in motion`} className="px-4 pb-16 sm:px-8">
           <div className={`mx-auto grid max-w-7xl items-end gap-10 ${p.preview.mobile ? "lg:grid-cols-[1fr_17rem]" : ""}`}>
-            <SitePreview title={p.title} src={p.preview.desktop} poster={p.preview.poster} url={p.url} label={p.preview.label} />
+            <SitePreview title={p.title} src={p.preview.desktop} poster={p.preview.poster} url={p.url} label={p.preview.label} priority />
             {p.preview.mobile && (
               <SitePreview
                 title={`${p.title} on a phone`}
