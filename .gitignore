@@ -39,3 +39,22 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# intro video renderer (scripts/intro-video)
+/scripts/intro-video/node_modules
+/scripts/intro-video/out
+/scripts/work-previews/node_modules
+
+# local source/working assets not used by the site (kept on disk, not deployed)
+/Steve_riged.blend
+/Sphere_transforming_into_program*
+/ezgif-*/
+/public/Sphere_transforming_into_program*
+/public/sequence/
+/public/spare-sequence/
+/public/models/
+/public/vercel.svg
+/public/next.svg
+/public/globe.svg
+/public/window.svg
+/public/file.svg

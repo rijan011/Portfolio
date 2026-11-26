@@ -1,0 +1,46 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>encoder</title>
+<script type="importmap">{ "imports": { "mediabunny": "./node_modules/mediabunny/dist/bundles/mediabunny.mjs" } }</script>
+<script type="module">
+  import { BufferTarget, CanvasSource, Mp4OutputFormat, Output, QUALITY_MEDIUM, getFirstEncodableVideoCodec } from "mediabunny";
+  let canvas, ctx, output, source, codec;
+  window.enc = {
+    async start(width, height, fps) {
+      canvas = Object.assign(document.createElement("canvas"), { width, height });
+      ctx = canvas.getContext("2d");
+      codec = await getFirstEncodableVideoCodec(["avc", "vp9", "av1"], { width, height });
+      if (!codec) throw new Error("no encodable codec");
+      output = new Output({ format: new Mp4OutputFormat({ fastStart: "in-memory" }), target: new BufferTarget() });
+      source = new CanvasSource(canvas, { codec, bitrate: QUALITY_MEDIUM, keyFrameInterval: 2 });
+      output.addVideoTrack(source, { frameRate: fps });
+      await output.start();
+      return codec;
+    },
+    /** Draw one JPEG (base64) and add it at time t for duration d (seconds). */
+    async add(b64, t, d) {
+      const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+      const bmp = await createImageBitmap(new Blob([bytes], { type: "image/jpeg" }));
+      ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+      bmp.close();
+      await source.add(t, d);
+    },
+    /** Repeat the last drawn image (no decode) at time t. */
+    async repeat(t, d) {
+      await source.add(t, d);
+    },
+    async finish() {
+      await output.finalize();
+      const bytes = new Uint8Array(output.target.buffer);
+      const chunks = [];
+      for (let i = 0; i < bytes.length; i += 1 << 20) {
+        let bin = "";
+        const part = bytes.subarray(i, i + (1 << 20));
+        for (let j = 0; j < part.length; j += 0x8000) bin += String.fromCharCode(...part.subarray(j, j + 0x8000));
+        chunks.push(btoa(bin));
+      }
+      return chunks;
+    },
+  };
+  window.encReady = true;
+</script>

@@ -1,0 +1,15 @@
+{
+  "name": "rb-intro-video",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic Three.js render of the Rijan Bhattarai preloader-to-hero transition, exported as MP4 or a PNG sequence.",
+  "scripts": {
+    "render": "node render.mjs",
+    "render:png": "node render.mjs --format png"
+  },
+  "dependencies": {
+    "mediabunny": "1.65.1",
+    "playwright-core": "1.65.1",
+    "three": "0.187.0"
+  }
+}

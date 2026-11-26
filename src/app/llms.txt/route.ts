@@ -1,0 +1,48 @@
+import { site } from "@/content/site";
+import { services } from "@/content/services";
+import { landings } from "@/content/landings";
+import { posts } from "@/content/posts";
+import { projects } from "@/content/projects";
+
+// Plain-text site guide for AI assistants (https://llmstxt.org).
+export function GET() {
+  const lines = [
+    `# ${site.name}`,
+    "",
+    `> ${site.description}`,
+    "",
+    site.bio,
+    "",
+    `Contact: ${site.contact.phone}${site.contact.whatsapp ? ` (WhatsApp: ${site.contact.whatsapp})` : ""}${site.contact.email ? `, ${site.contact.email}` : ""}. Works with businesses across Nepal (${site.location.served.join(", ")}) and clients abroad. Prices in NPR, with USD for international clients; websites from NPR 15,500, paid once.`,
+    "",
+    "## Main pages",
+    ...landings.filter((l) => l.group === "main").map((l) => `- [${l.navLabel}](${site.url}${l.path}): ${l.metaDescription}`),
+    `- [About ${site.name}](${site.url}/about-rijan-bhattarai)`,
+    `- [Pricing](${site.url}/pricing): packages in NPR and USD`,
+    `- [Contact](${site.url}/contact)`,
+    "",
+    "## Services",
+    `- [All services](${site.url}/services)`,
+    ...services.map((s) => `- [${s.title}](${site.url}/services/${s.slug}): ${s.short}`),
+    "",
+    "## Work (case studies)",
+    `- [All work](${site.url}/work): real recordings of each site loading and scrolling`,
+    ...projects.map((p) => `- [${p.title}](${site.url}/work/${p.slug}): ${p.summary}`),
+    "",
+        "## Cities",
+    `- [Web developer across Nepal](${site.url}/web-developer)`,
+    ...landings.filter((l) => l.group === "locations").map((l) => `- [${l.navLabel}](${site.url}${l.path}): ${l.metaDescription}`),
+    "",
+    "## Industries and international",
+    ...landings.filter((l) => l.group === "industries" || l.group === "hire").map((l) => `- [${l.navLabel}](${site.url}${l.path})`),
+    "",
+    "## Profiles",
+    ...Object.entries(site.socials).map(([k, url]) => `- ${({ x: "X (Twitter)", github: "GitHub", linkedin: "LinkedIn", youtube: "YouTube" } as Record<string, string>)[k] ?? k[0].toUpperCase() + k.slice(1)}: ${url}`),
+    "",
+        "## Guides",
+    `- [Blog](${site.url}/blog)`,
+    ...posts.map((p) => `- [${p.title}](${site.url}/blog/${p.slug}): ${p.description}`),
+    "",
+  ];
+  return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}

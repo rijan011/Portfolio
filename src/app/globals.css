@@ -1,26 +1,378 @@
 @import "tailwindcss";
 
+/* Light theme: warm paper, near-black ink, one muted accent. See docs/DESIGN.md
+   Semantic tokens: bg / surface / fg / line / terra.
+   "night" + "ivory" are reserved for the intro screen and text over the hero photo. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f6f1e7;
+  --surface: #ede6d7;
+  --surface-2: #e4dccb;
+  --fg: #141507;
+  --fg-dim: rgb(20 21 7 / 0.7);
+  --fg-faint: rgb(20 21 7 / 0.64);
+  --line: rgb(20 21 7 / 0.12);
+  --terra: #96482a;
+  --terra-hover: #803c22;
+  --night: #111204;
+  --ivory: #fff3cd;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-fg-dim: var(--fg-dim);
+  --color-fg-faint: var(--fg-faint);
+  --color-line: var(--line);
+  --color-terra: var(--terra);
+  --color-terra-hover: var(--terra-hover);
+  --color-night: var(--night);
+  --color-ivory: var(--ivory);
+
+  --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-marcellus), ui-serif, Georgia, serif;
+  --font-numeral: var(--font-gloock), ui-serif, Georgia, serif;
+  --font-mono: var(--font-martian), ui-monospace, monospace;
+
+  --text-display: clamp(4.5rem, 15.5vw, 15rem);
+  --text-display--line-height: 0.82;
+  --text-h1: clamp(2.75rem, 6.5vw, 5.75rem);
+  --text-h1--line-height: 0.98;
+  --text-h2: clamp(2rem, 4.4vw, 4rem);
+  --text-h2--line-height: 1.02;
+  --text-h3: clamp(1.375rem, 2vw, 1.75rem);
+  --text-h3--line-height: 1.2;
+  --text-lead: clamp(1.125rem, 1.4vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+  --text-statement: clamp(2.25rem, 6.2vw, 6rem);
+  --text-statement--line-height: 1.02;
+
+  --ease-out-expo: var(--ease-out);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
+  accent-color: var(--terra);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scrollbar-color: rgb(20 21 7 / 0.25) var(--bg);
+  scrollbar-width: thin;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  caret-color: var(--terra);
+  font-family: var(--font-sans);
+  font-weight: 350;
+  /* clip, not hidden: hidden makes <body> a scroll container in Safari, which breaks the sticky hero */
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* Light translucent panel (nav pill, menu) */
+.glass {
+  background: rgb(246 241 231 / 0.78);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+.glass-strong {
+  background: rgb(246 241 231 / 0.97);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: var(--bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Small chip (Casa Momo "9 | Apartments", "45 m²") */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  border-radius: 6px;
+  padding: 0.35em 0.7em;
+  font-size: 0.875rem;
+  background: var(--surface);
+  color: var(--fg-dim);
+}
+
+/* ---------- Letter roll (Casa Momo nav hover) ---------- */
+.roll {
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: top;
+  line-height: 1.2;
+}
+.roll-char {
+  position: relative;
+  display: inline-block;
+  transition: transform 520ms var(--ease-out);
+  transition-delay: calc(var(--i) * 16ms);
+}
+.roll-char::after {
+  content: attr(data-c);
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+.roll-host:hover .roll-char,
+.roll-host:focus-visible .roll-char {
+  transform: translateY(-100%);
+}
+
+/* ---------- Nav word -> icon on hover ----------
+   The word keeps the link's width; on hover it slides up and out while the icon rises
+   into its place. Screen readers always get the word. */
+.icon-swap {
+  position: relative;
+  overflow: hidden;
+}
+.icon-swap-text,
+.icon-swap-icon {
+  transition:
+    transform 480ms var(--ease-out),
+    opacity 320ms var(--ease-out);
+}
+.icon-swap-text {
+  display: block;
+  line-height: 1.2;
+}
+.icon-swap-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  opacity: 0;
+  transform: translate(-50%, 60%);
+}
+.icon-swap:hover .icon-swap-text,
+.icon-swap:focus-visible .icon-swap-text {
+  opacity: 0;
+  transform: translateY(-110%);
+}
+.icon-swap:hover .icon-swap-icon,
+.icon-swap:focus-visible .icon-swap-icon {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon-swap-text,
+  .icon-swap-icon {
+    transition: opacity 200ms linear;
+  }
+  .icon-swap-icon,
+  .icon-swap:hover .icon-swap-icon,
+  .icon-swap:focus-visible .icon-swap-icon {
+    transform: translate(-50%, -50%);
+  }
+  .icon-swap:hover .icon-swap-text,
+  .icon-swap:focus-visible .icon-swap-text {
+    transform: none;
+  }
+}
+
+/* ---------- Home intro (see components/home/introConfig.ts) ----------
+   html.intro-run is set before first paint on a first, motion-allowed visit to "/".
+   - The hero's words, media and tagline start hidden; the dark hero shows instantly.
+   - The nav stays hidden AND unfocusable (visibility) until .intro-ui.
+   - Fail-safe: if JS never takes over, everything appears after 5s. */
+html {
+  scrollbar-gutter: stable;
+}
+/* Scroll is locked from the very first paint; JS releases it when the intro ends.
+   Fail-safe releases it after 5s if JS never runs. */
+html.intro-run {
+  overflow: clip;
+  /* paints the reserved scrollbar gutter olive too, so no light strip shows during the intro */
+  background-color: var(--night);
+}
+html.intro-run:not(.intro-ready) {
+  animation: intro-scroll-failsafe 0s 5s forwards;
+}
+@keyframes intro-scroll-failsafe {
+  to {
+    overflow: visible;
+  }
+}
+html.intro-run [data-intro] {
+  visibility: hidden;
+}
+html.intro-run.intro-ready [data-intro] {
+  visibility: visible;
+}
+html.intro-run:not(.intro-ready) [data-intro],
+html.intro-run:not(.intro-ready) header {
+  animation: intro-failsafe 0s 5s forwards;
+}
+@keyframes intro-failsafe {
+  to {
+    visibility: visible;
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+header {
+  transition:
+    opacity 0.7s var(--ease-out),
+    translate 0.7s var(--ease-out);
+}
+html.intro-run:not(.intro-ui) header {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 12px;
+}
+
+/* ---------- Article prose ---------- */
+.prose {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: var(--fg-dim);
+}
+.prose > * + * {
+  margin-top: 1.25em;
+}
+.prose h2 {
+  margin-top: 2.4em;
+  font-size: var(--text-h3);
+  line-height: 1.2;
+  font-weight: 450;
+  color: var(--fg);
+}
+.prose h3 {
+  margin-top: 1.8em;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--fg);
+}
+.prose strong {
+  color: var(--fg);
+  font-weight: 550;
+}
+.prose a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--terra);
+  text-underline-offset: 4px;
+}
+.prose a:hover {
+  color: var(--terra);
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.25em;
+}
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li + li {
+  margin-top: 0.5em;
+}
+.prose li::marker {
+  color: var(--terra);
+}
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--fg);
+  background: var(--surface);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+.prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.prose th,
+.prose td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.75em 1em 0.75em 0;
+  text-align: left;
+  vertical-align: top;
+}
+.prose th {
+  color: var(--fg);
+  font-weight: 500;
+}
+.prose td {
+  font-variant-numeric: tabular-nums;
+}
+.prose p:first-child {
+  font-size: 1.25rem;
+  color: var(--fg);
+}
+
+/* ---------- Route transitions (React <ViewTransition>) ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(.page-out) {
+  animation: vt-out 220ms ease-in both;
+}
+::view-transition-new(.page-in) {
+  animation: vt-in 560ms var(--ease-out) 140ms both;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

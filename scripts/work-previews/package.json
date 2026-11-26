@@ -1,0 +1,13 @@
+{
+  "name": "rb-work-previews",
+  "private": true,
+  "type": "module",
+  "description": "Captures full-page desktop and phone screenshots of each project for the Selected work previews.",
+  "scripts": {
+    "capture": "node capture.mjs"
+  },
+  "dependencies": {
+    "mediabunny": "1.65.1",
+    "playwright-core": "1.65.1"
+  }
+}

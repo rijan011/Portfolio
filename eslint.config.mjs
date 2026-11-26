@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Standalone video renderer with its own dependencies (browser + Node script, not the site)
+    "scripts/intro-video/**",
+    "scripts/work-previews/**",
   ]),
 ]);
 
