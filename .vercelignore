@@ -10,3 +10,4 @@ scripts/intro-video/out
 scripts/work-previews/node_modules
 .next
 .env*
+media-originals

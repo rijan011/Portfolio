@@ -58,3 +58,6 @@ next-env.d.ts
 /public/globe.svg
 /public/window.svg
 /public/file.svg
+
+# full-quality source videos (compressed copies live in public/videos)
+/media-originals/

@@ -28,8 +28,20 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    // Optimised images stay in browser and CDN caches for a week (default is 4 hours),
+    // so repeat visits on slow mobile data don't fetch them again.
+    minimumCacheTTL: 604800,
     // YouTube video thumbnails on the About page
     remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }],
+  },
+  async headers() {
+    // Files in /public default to max-age=0 (revalidated on every visit). Media here is
+    // replaced by renaming, so a week of browser caching is safe and saves repeat downloads.
+    const media = "public, max-age=604800, stale-while-revalidate=2592000";
+    return ["/videos/:path*", "/images/:path*"].map((source) => ({
+      source,
+      headers: [{ key: "Cache-Control", value: media }],
+    }));
   },
   async redirects() {
     return Object.entries(legacy).map(([source, destination]) => ({ source, destination, permanent: true }));

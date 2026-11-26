@@ -7,6 +7,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { site } from "@/content/site";
 import { introConfig as C } from "./introConfig";
+import { isSlowConnection } from "@/lib/network";
 
 /** Animated letters: hidden from assistive tech (the h1 carries the real label). */
 export function Letters({ word }: { word: string }) {
@@ -66,9 +67,11 @@ export function Hero() {
   // is no intro), then stops on its last frame and is never restarted.
   const videoEnded = useRef(false);
   const videoRevealed = useRef(false);
+  const skipVideo = useRef(false);
+  const [noVideo, setNoVideo] = useState(false);
   const playVideo = () => {
     const v = videoRef.current;
-    if (!v || videoEnded.current || v.ended || !isDesktop()) return;
+    if (!v || skipVideo.current || videoEnded.current || v.ended || !isDesktop()) return;
     const introHolding = document.documentElement.classList.contains("intro-run") && !videoRevealed.current;
     if (introHolding) return;
     v.defaultMuted = true;
@@ -84,8 +87,15 @@ export function Hero() {
 
     // On a normal connection the whole clip buffers during the intro; data-saver users only
     // fetch metadata and the clip downloads when it starts playing.
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
-    if (!saveData) v.preload = "auto";
+    // Slow mobile data / Data Saver: keep the still poster and never download the clip.
+    if (isSlowConnection()) {
+      skipVideo.current = true;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the browser's connection info
+      setNoVideo(true);
+      return;
+    }
+    v.preload = "auto";
+    v.load();
 
     const tryPlay = () => playVideo();
     const onEnded = () => {
@@ -138,9 +148,9 @@ export function Hero() {
 
       const html = document.documentElement;
       if (!html.classList.contains("intro-run")) return;
-      // Slow load: the CSS fail-safe has already revealed the page (after 5s), or the visitor
+      // Slow load: scripts arrived after 2.2s, so the intro could not start before the 3.5s CSS fail-safe reveals the page (assets wait max 1.2s), or the visitor
       // has scrolled. Replaying the intro now would hide the page again, so just finish.
-      if (performance.now() > 4500 || window.scrollY > 0) {
+      if (performance.now() > 2200 || window.scrollY > 0) {
         html.classList.remove("intro-run", "intro-ready", "intro-ui");
         setRunning(false);
         return;
@@ -293,7 +303,7 @@ export function Hero() {
         <div ref={mediaInner} className="absolute inset-0">
           {/* Poster first (also the LCP image and the fallback); video plays on top if configured */}
           <Image src={C.poster} alt={C.mediaAlt} fill priority sizes="100vw" className="object-cover" style={{ objectPosition: C.mediaPosition }} />
-          {C.video && (
+          {C.video && !noVideo && (
             <video
               ref={videoRef}
               aria-hidden="true"
@@ -301,7 +311,7 @@ export function Hero() {
               style={{ objectPosition: C.mediaPosition }}
               muted
               playsInline
-              preload="metadata"
+              preload="none"
               onCanPlay={playVideo}
               onLoadedData={playVideo}
             >

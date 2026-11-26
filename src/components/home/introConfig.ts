@@ -75,7 +75,7 @@ export const introConfig = {
   /** Phones run the whole timeline slightly faster. */
   mobileTimeScale: 1.15,
   /** Never wait longer than this for font / poster before starting (ms). */
-  assetTimeoutMs: 1800,
+  assetTimeoutMs: 1200,
 
   // ---- Easing ----------------------------------------------------------------
   easeSpread: "power2.inOut",
@@ -98,9 +98,12 @@ export const introConfig = {
   // ---- Media -----------------------------------------------------------------
   /**
    * HERO VIDEO: 3D rendered clip behind the wordmark. Plays once when the intro opens,
-   * then rests on its last frame (desktop and phone heroes).
+   * then rests on its last frame (desktop and phone heroes). Compressed H.264 with
+   * faststart: 1280px for desktop (~580 KB), 854px for phones (~300 KB). Skipped on
+   * slow connections (lib/network.ts); the poster stays. Source: media-originals/.
    */
-  video: "/sphere-transform.mp4",
+  video: "/videos/hero/sphere-1280.mp4",
+  videoMobile: "/videos/hero/sphere-854.mp4",
   /**
    * POSTER / FALLBACK IMAGE:
    * Loaded first for instant LCP speed, and serves as the background while the video buffers.

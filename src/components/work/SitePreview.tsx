@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { isSlowConnection } from "@/lib/network";
 
 type Props = {
   title: string;
@@ -21,8 +22,8 @@ type Props = {
 /**
  * A real recording of a website scrolling from its loading screen to its footer, shown in a
  * browser window (or phone). It only downloads and plays while on screen, pauses when it
- * leaves, and has its own play / pause button. Reduced motion or data saver: poster first,
- * plays only on request.
+ * leaves, and has its own play / pause button. Reduced motion, Data Saver or slow (2G/3G)
+ * mobile data: poster first, plays only on request.
  */
 export function SitePreview({ title, src, poster, url, label, device = "desktop", href, className = "" }: Props) {
   const box = useRef<HTMLDivElement>(null);
@@ -51,9 +52,7 @@ export function SitePreview({ title, src, poster, url, label, device = "desktop"
   }, []);
 
   useEffect(() => {
-    const quiet =
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+    const quiet = window.matchMedia("(prefers-reduced-motion: reduce)").matches || isSlowConnection();
     if (quiet) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from browser settings
       setAuto(false);
@@ -62,20 +61,41 @@ export function SitePreview({ title, src, poster, url, label, device = "desktop"
     const v = video.current;
     const el = box.current;
     if (!v || !el) return;
+    // Start only after the preview has been on screen for a moment, so scrolling past a
+    // card doesn't start its download. Pausing alone doesn't stop a download, so a clip that
+    // leaves the screen half-loaded is detached (the poster stays) and re-attached on return.
+    let timer = 0;
+    let detached = false;
+    const fullyLoaded = () => v.duration > 0 && v.buffered.length > 0 && v.buffered.end(v.buffered.length - 1) >= v.duration - 0.5;
     const io = new IntersectionObserver(
       ([entry]) => {
+        window.clearTimeout(timer);
         if (entry.isIntersecting && !userPaused.current) {
-          if (v.preload !== "auto") v.preload = "auto";
-          v.play().catch(() => {});
+          timer = window.setTimeout(() => {
+            if (detached) {
+              v.src = src;
+              detached = false;
+            }
+            v.preload = "auto";
+            v.play().catch(() => {});
+          }, 500);
         } else if (!entry.isIntersecting) {
           v.pause();
+          if (v.currentSrc && !fullyLoaded()) {
+            v.removeAttribute("src");
+            v.load();
+            detached = true;
+          }
         }
       },
       { threshold: 0.35 },
     );
     io.observe(el);
-    return () => io.disconnect();
-  }, []);
+    return () => {
+      window.clearTimeout(timer);
+      io.disconnect();
+    };
+  }, [src]);
 
   // Progress bar follows the recording (how far through the site tour it is).
   useEffect(() => {
@@ -109,6 +129,7 @@ export function SitePreview({ title, src, poster, url, label, device = "desktop"
     if (!v) return;
     if (v.paused) {
       userPaused.current = false;
+      if (!v.getAttribute("src")) v.src = src;
       v.preload = "auto";
       v.play().catch(() => {});
     } else {

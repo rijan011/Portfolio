@@ -8,6 +8,7 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { site } from "@/content/site";
 import { introConfig as C } from "./introConfig";
 import { Letters, isDesktop, settle } from "./Hero";
+import { isSlowConnection } from "@/lib/network";
 
 /** Phones only (below md). Tablets and desktops get <Hero>. */
 const isPhone = () => !isDesktop();
@@ -43,9 +44,11 @@ export function MobileHero() {
   // Video: plays once when the opening begins (or straight away without the intro), then rests on its last frame.
   const videoEnded = useRef(false);
   const videoRevealed = useRef(false);
+  const skipVideo = useRef(false);
+  const [noVideo, setNoVideo] = useState(false);
   const playVideo = () => {
     const v = videoRef.current;
-    if (!v || videoEnded.current || v.ended || !isPhone()) return;
+    if (!v || skipVideo.current || videoEnded.current || v.ended || !isPhone()) return;
     if (document.documentElement.classList.contains("intro-run") && !videoRevealed.current) return;
     v.muted = true;
     v.play().catch(() => {});
@@ -54,6 +57,16 @@ export function MobileHero() {
   useEffect(() => {
     const v = videoRef.current;
     if (!v || !isPhone()) return;
+    // Slow mobile data / Data Saver: keep the still poster and never download the clip.
+    if (isSlowConnection()) {
+      skipVideo.current = true;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the browser's connection info
+      setNoVideo(true);
+      return;
+    }
+    // Buffer the small phone clip during the intro so it is ready when the video opens.
+    v.preload = "auto";
+    v.load();
     const onEnded = () => (videoEnded.current = true);
     const onGesture = () => playVideo();
     v.addEventListener("ended", onEnded);
@@ -107,9 +120,9 @@ export function MobileHero() {
     (_ctx, contextSafe) => {
       const html = document.documentElement;
       if (!isPhone() || !html.classList.contains("intro-run")) return;
-      // Slow load: the CSS fail-safe has already revealed the page (after 5s), or the visitor
+      // Slow load: scripts arrived after 2.2s, so the intro could not start before the 3.5s CSS fail-safe reveals the page (assets wait max 1.2s), or the visitor
       // has scrolled. Replaying the intro now would hide the page again, so just finish.
-      if (performance.now() > 4500 || window.scrollY > 0) {
+      if (performance.now() > 2200 || window.scrollY > 0) {
         html.classList.remove("intro-run", "intro-ready", "intro-ui");
         setRunning(false);
         return;
@@ -253,7 +266,7 @@ export function MobileHero() {
       {/* Video: full width, 16:10, so the wide clip is only slightly cropped at the sides */}
       <div ref={media} data-intro className="relative mt-[calc(2.5rem+var(--fill,0px)*0.5)] aspect-[16/10] w-full overflow-hidden bg-black">
         <Image src={C.poster} alt={C.mediaAlt} fill priority sizes="100vw" className="object-cover" style={{ objectPosition: C.mediaPosition }} />
-        {C.video && (
+        {C.videoMobile && !noVideo && (
           <video
             ref={videoRef}
             aria-hidden="true"
@@ -261,10 +274,10 @@ export function MobileHero() {
             style={{ objectPosition: C.mediaPosition }}
             muted
             playsInline
-            preload="metadata"
+            preload="none"
             onCanPlay={playVideo}
           >
-            <source src={C.video} type="video/mp4" />
+            <source src={C.videoMobile} type="video/mp4" />
           </video>
         )}
         {/* Soft top and bottom edges so the clip melts into the dark background */}

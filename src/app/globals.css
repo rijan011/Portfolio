@@ -204,19 +204,19 @@ html.lenis body {
    html.intro-run is set before first paint on a first, motion-allowed visit to "/".
    - The hero's words, media and tagline start hidden; the dark hero shows instantly.
    - The nav stays hidden AND unfocusable (visibility) until .intro-ui.
-   - Fail-safe: if JS never takes over, everything appears after 5s. */
+   - Fail-safe: if JS never takes over, everything appears after 3.5s. */
 html {
   scrollbar-gutter: stable;
 }
 /* Scroll is locked from the very first paint; JS releases it when the intro ends.
-   Fail-safe releases it after 5s if JS never runs. */
+   Fail-safe releases it after 3.5s if JS never runs. */
 html.intro-run {
   overflow: clip;
   /* paints the reserved scrollbar gutter olive too, so no light strip shows during the intro */
   background-color: var(--night);
 }
 html.intro-run:not(.intro-ready) {
-  animation: intro-scroll-failsafe 0s 5s forwards;
+  animation: intro-scroll-failsafe 0s 3.5s forwards;
 }
 @keyframes intro-scroll-failsafe {
   to {
@@ -231,7 +231,7 @@ html.intro-run.intro-ready [data-intro] {
 }
 html.intro-run:not(.intro-ready) [data-intro],
 html.intro-run:not(.intro-ready) header {
-  animation: intro-failsafe 0s 5s forwards;
+  animation: intro-failsafe 0s 3.5s forwards;
 }
 @keyframes intro-failsafe {
   to {
