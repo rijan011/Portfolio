@@ -108,12 +108,13 @@ export const introConfig = {
    * POSTER / FALLBACK IMAGE:
    * Loaded first for instant LCP speed, and serves as the background while the video buffers.
    * Options available in /public/images/hero/:
-   * - "/images/hero/hero-glass-sphere.jpg"         -> 3D optical glass sphere with amber caustics (matches video start)
+   * - "/images/hero/sphere-first-frame.jpg"         -> first frame of the hero video (seamless hand-over; keep in sync with the video)
+   * - "/images/hero/hero-glass-sphere.jpg"         -> 3D optical glass sphere with amber caustics
    * - "/images/hero/hero-architectural-studio.jpg" -> Moody developer studio overlooking Kathmandu dusk
    * - "/images/hero/hero-himalayan-horizon.jpg"    -> Dramatic Himalayan mountain ridge at twilight
    * - "/images/hero/hero-refractive-waves.jpg"     -> Abstract frosted glass waves & warm rim lighting
    */
-  poster: "/images/hero/hero-glass-sphere.jpg",
+  poster: "/images/hero/sphere-first-frame.jpg",
   mediaAlt: "Rijan Bhattarai, full-stack developer and SEO expert in Kathmandu",
   mediaPosition: "50% 50%",
 

@@ -92,14 +92,10 @@ export function Hero() {
       setNoVideo(true);
       return;
     }
-    // Buffer the clip once the page itself has finished loading, so it never competes with
-    // the HTML, fonts, scripts and poster. The intro gives it ~2s before the video opens.
-    const buffer = () => {
-      v.preload = "auto";
-      v.load();
-    };
-    if (document.readyState === "complete") buffer();
-    else window.addEventListener("load", buffer, { once: true });
+    // Buffer the clip right away so it is ready when the intro opens. The poster is its
+    // first frame, so there is no visible change while it loads.
+    v.preload = "auto";
+    v.load();
 
     const tryPlay = () => playVideo();
     const onEnded = () => {
@@ -126,7 +122,6 @@ export function Hero() {
     window.addEventListener("keydown", onUserGesture, { once: true, passive: true });
 
     return () => {
-      window.removeEventListener("load", buffer);
       v.removeEventListener("ended", onEnded);
       v.removeEventListener("loadedmetadata", tryPlay);
       v.removeEventListener("canplay", tryPlay);
