@@ -66,7 +66,13 @@ export default function Home() {
                   </p>
                 </div>
                 <ul className="mt-8 flex flex-wrap gap-2">
-                  {["BSc CS, Tribhuvan University", "React & Node.js certified", "UI/UX design", "Speaker at local tech meetups"].map(
+                  {[
+                    `Senior Developer, ${site.experience.roles.find((r) => r.current)?.company}`,
+                    `${site.experience.yearsBuilding} years building websites`,
+                    `Student, ${site.education[0].institution}`,
+                    ...site.credentials,
+                    "UI/UX design",
+                  ].map(
                     (c) => (
                       <li key={c} className="chip">
                         {c}

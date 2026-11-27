@@ -8,7 +8,7 @@
 |---|---|
 | Casa Momo | Flared-serif uppercase wordmark; the split intro (name fades in centred, words separate around a pill window that grows to a full-bleed hero, words end in the corners); sticky hero that dims as content rides over it; word-by-word statement; compact nav pill; small chips; "Hi, I'm …" host section; numbered philosophy |
 | Trionn (kept, light) | Fact cards that tilt up into place; blur-to-sharp letter reveal on "Selected work"; split layout with a centre rule; words drifting sideways on scroll |
-| rijanbhattarai.com.np | Portraits (`/public/images/rijan-portrait.jpg`, `rijan-suit.png`); tagline; 5 years, 30+ websites, 50+ GitHub repos; BSc CS at Tribhuvan University; certifications; projects; phone and socials |
+| rijanbhattarai.com.np | Portraits (`/public/images/rijan-portrait.jpg`, `rijan-suit.png`); tagline; (OUTDATED old-site claims, do not reuse: 5 years, 30+ websites, 50+ GitHub repos, BSc CS at Tribhuvan University; see site.ts for the confirmed facts); certifications; projects; phone and socials |
 
 ## Home page order
 

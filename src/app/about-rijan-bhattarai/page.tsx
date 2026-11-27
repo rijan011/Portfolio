@@ -45,7 +45,7 @@ export default function AboutPage() {
           url: absoluteUrl(PATH),
           name: `About ${site.name}`,
           mainEntity: { "@id": `${site.url}/#person` },
-          dateModified: "2026-11-26",
+          dateModified: "2026-11-27",
         }}
       />
       <PageHeader
@@ -65,8 +65,10 @@ export default function AboutPage() {
           </h2>
           <div className="max-w-[65ch] space-y-5 text-lg text-fg-dim">
             <p>
-              I studied computer science at {site.education[0].institution} and started out building websites and web
-              apps for local businesses: retail tools, publishing platforms, business sites and trekking guides.
+              I started building websites {site.experience.yearsBuilding} years ago. For the last{" "}
+              {site.experience.yearsProfessional} years I&apos;ve worked as a developer at Nepali companies: Edusanjal,
+              Orka Socials and Ektukra, where I&apos;m now a Senior Developer. Alongside that, I&apos;m a student at{" "}
+              {site.education[0].institution} in {site.education[0].city}.
             </p>
             <p>
               Again and again, I watched good-looking sites go live and get no traffic. So I learned SEO properly:
@@ -131,18 +133,59 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section aria-labelledby="exp-h" className="px-4 py-16 sm:px-8">
+        <div className="mx-auto grid max-w-7xl gap-8 border-t border-line pt-12 lg:grid-cols-[1fr_1.6fr]">
+          <h2 id="exp-h" className="text-h2 font-light tracking-[-0.03em]">
+            Experience
+          </h2>
+          <div>
+            <p className="max-w-[60ch] text-lg text-fg-dim">
+              {site.experience.yearsBuilding} years building websites, {site.experience.yearsProfessional} of them as a
+              developer at these companies.
+            </p>
+            <ul className="mt-8 space-y-6">
+              {site.experience.roles.map((r) => (
+                <li key={r.company}>
+                  <p className="text-h3 font-normal">
+                    {r.role}, {r.company}
+                  </p>
+                  <p className="mt-1 text-fg-dim">
+                    <a href={r.url} target="_blank" rel="noopener" className="underline decoration-line underline-offset-4 transition-colors hover:text-terra">
+                      {r.url.replace(/^https?:\/\//, "")}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                    {r.current && <span className="font-mono text-sm"> · now</span>}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="edu-h" className="px-4 py-16 sm:px-8">
         <div className="mx-auto grid max-w-7xl gap-8 border-t border-line pt-12 lg:grid-cols-[1fr_1.6fr]">
           <h2 id="edu-h" className="text-h2 font-light tracking-[-0.03em]">
-            Education
+            Education and credentials
           </h2>
           <ul className="space-y-6">
             {site.education.map((e) => (
-              <li key={e.degree}>
-                <p className="text-h3 font-normal">{e.degree}</p>
-                <p className="mt-1 text-fg-dim">
-                  {e.institution} · <span className="font-mono text-sm">{e.period}</span>
+              <li key={e.institution}>
+                <p className="text-h3 font-normal">
+                  {e.status}, {e.institution} ({e.alsoKnownAs})
                 </p>
+                <p className="mt-1 text-fg-dim">
+                  <a href={e.url} target="_blank" rel="noopener" className="underline decoration-line underline-offset-4 transition-colors hover:text-terra">
+                    {e.url.replace(/^https?:\/\//, "")}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>{" "}
+                  · {e.city}
+                </p>
+              </li>
+            ))}
+            {site.credentials.map((c) => (
+              <li key={c}>
+                <p className="text-h3 font-normal">{c}</p>
               </li>
             ))}
           </ul>

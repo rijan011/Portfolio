@@ -34,7 +34,16 @@ On profiles that don't allow the long dash, use: `Rijan Bhattarai | Full-Stack W
 
 **Short bio (use as the about/description field):**
 
-> Rijan Bhattarai is a full-stack web developer and AEO/GEO strategist based in Kathmandu, Nepal. He builds fast, affordable websites and gets Nepali businesses found on Google, Google Maps, ChatGPT and AI Overviews.
+> Rijan Bhattarai is a full-stack web developer and AEO/GEO strategist based in Kathmandu, Nepal. He has built websites for 4 years, works as a Senior Developer at Ektukra and studies at MIT College. He builds fast, affordable websites and gets Nepali businesses found on Google, Google Maps, ChatGPT and AI Overviews.
+
+**Facts to keep identical everywhere (confirmed 27 Nov 2026):**
+
+- Experience: 4 years building websites, 3 years as a developer at companies
+- Now: Senior Developer at Ektukra (ektukra.com). Before: Web Developer at Edusanjal (edusanjal.com) and Orka Socials (orkasocials.com)
+- Education: current student at MIT College (MIT Nepal, mitnepal.edu.np), Kathmandu
+- Credential: React & Node.js certified
+
+Never write "5 years", "BSc from Tribhuvan University (2018-2022)" or "speaker at tech meetups". The old site said those, and AI answers flagged the contradictions. Check LinkedIn, GitHub, Instagram and any directory profile for these and fix them.
 
 **NAP (name, area, phone), identical everywhere:**
 

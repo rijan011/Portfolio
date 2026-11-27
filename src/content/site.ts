@@ -11,7 +11,7 @@ export const site = {
   role: "Full-Stack Web Developer & AEO/GEO Strategist",
   headline: "Full-Stack Web Developer & AEO/GEO Strategist based in Nepal",
   /** One-line bio, copied word for word onto every profile so AI engines see one consistent entity. */
-  bio: "Rijan Bhattarai is a full-stack web developer and AEO/GEO strategist based in Kathmandu, Nepal. He builds fast, affordable websites and gets Nepali businesses found on Google, Google Maps, ChatGPT and AI Overviews.",
+  bio: "Rijan Bhattarai is a full-stack web developer and AEO/GEO strategist based in Kathmandu, Nepal. He has built websites for 4 years, works as a Senior Developer at Ektukra and studies at MIT College. He builds fast, affordable websites and gets Nepali businesses found on Google, Google Maps, ChatGPT and AI Overviews.",
   promise: "I build websites that rank.",
   // From the live site's hero
   tagline: "Crafting digital experiences that inspire, engage and get found.",
@@ -46,13 +46,31 @@ export const site = {
     dribbble: "https://dribbble.com/rijanbhattarai",
     youtube: "https://www.youtube.com/@rijan-0",
   },
+  // Confirmed by Rijan on 2026-11-27. The old static site contradicted itself (a finished
+  // 2018-2022 BSc at Tribhuvan University and "5 years" vs "current student"); AI answers
+  // flagged it. These are the only facts to publish, here and on every profile.
+  experience: {
+    /** Years building websites, including the time before working at companies. */
+    yearsBuilding: 4,
+    /** Years working as a developer at companies. */
+    yearsProfessional: 3,
+    roles: [
+      { company: "Ektukra", url: "https://ektukra.com", role: "Senior Developer", current: true },
+      { company: "Edusanjal", url: "https://edusanjal.com", role: "Web Developer", current: false },
+      { company: "Orka Socials", url: "https://orkasocials.com", role: "Web Developer", current: false },
+    ],
+  },
   education: [
     {
-      degree: "BSc Computer Science", // TODO: confirm (live site conflicts: completed 2018 to 2022 vs current student)
-      institution: "Tribhuvan University",
-      period: "2018 to 2022",
+      institution: "MIT College",
+      alsoKnownAs: "MIT Nepal",
+      url: "https://mitnepal.edu.np",
+      city: "Kathmandu",
+      status: "Current student",
     },
   ],
+  /** Only verifiable credentials (confirmed 2026-11-27). */
+  credentials: ["React & Node.js certified"],
   // TODO: replace with verified numbers; the live counters render as 0.
   stats: [] as { value: string; label: string }[],
 } as const;

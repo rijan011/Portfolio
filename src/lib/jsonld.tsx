@@ -29,9 +29,16 @@ export const personSchema = (): Thing => ({
   image: absoluteUrl("/opengraph-image"),
   jobTitle: site.role,
   description: site.bio,
-  worksFor: { "@id": ids.business },
+  worksFor: [
+    { "@id": ids.business },
+    ...site.experience.roles
+      .filter((r) => r.current)
+      .map((r) => ({ "@type": "Organization", name: r.company, url: r.url })),
+  ],
   address: { "@type": "PostalAddress", addressLocality: site.location.city, addressCountry: site.location.countryCode },
-  alumniOf: site.education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.institution })),
+  // Current student (not alumniOf, which means a past institution).
+  affiliation: site.education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.institution, alternateName: e.alsoKnownAs, url: e.url })),
+  hasCredential: site.credentials.map((c) => ({ "@type": "EducationalOccupationalCredential", name: c })),
   knowsAbout: [
     "Search Engine Optimization",
     "Answer Engine Optimization",
