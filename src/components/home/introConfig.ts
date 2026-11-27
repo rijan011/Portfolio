@@ -97,10 +97,8 @@ export const introConfig = {
 
   // ---- Media -----------------------------------------------------------------
   /**
-   * HERO VIDEO: a glass dome lifted off a young plant. It never plays by itself: the
-   * scroll drives it (forward when scrolling down, in reverse when scrolling up), see
-   * `scroll` below. Every 3rd frame is a key frame so any frame shows at once, and the
-   * clip is trimmed to the 5.7s that move. Re-encode from media-originals/ with
+   * HERO VIDEO: a glass dome lifted off a young plant. It plays by itself once (paused
+   * while the hero is off-screen), then ends on a blur with "It's time to grow" (`ending`). The clip is trimmed to the 5.7s that move. Re-encode from media-originals/ with
    * scripts/scroll-video/encode.mjs. Each screen loads one size, so it is never stretched:
    * 4K for screens over ~2000 device pixels wide (Retina laptops, big monitors, ~8 MB),
    * 1920px for the rest (~3.8 MB), 1280px for phones (~2.3 MB).
@@ -116,23 +114,15 @@ export const introConfig = {
   mediaAlt: "Rijan Bhattarai, full-stack developer and SEO expert in Kathmandu",
   mediaPosition: "50% 50%",
 
-  // ---- Scroll scene ------------------------------------------------------------
-  /**
-   * After the intro the hero stays pinned while scrolling plays the video (it never moves
-   * or zooms), then "It's time to grow" rises into the middle as the video ends. The page
-   * then slides up over it as usual.
-   */
-  scroll: {
-    /** Lines of the closing title (shown centred, one under the other). */
+  // ---- Video ending ------------------------------------------------------------
+  /** When the video has played once: its last frame blurs and this title rises in the middle. */
+  ending: {
     lines: ["It's time", "to grow"] as const,
-    /** Scroll length of the scene, in screen heights. */
-    screens: 2.6,
-    screensMobile: 2.2,
-    /** Share of the scene that plays the video; the rest holds the last frame with the title. */
-    videoEnd: 0.74,
-    /** Title letters rise in over this part of the scene (as the video reaches its end). */
-    titleFrom: 0.64,
-    titleTo: 0.9,
+    /** Blur of the last frame (px) and how long it takes to blur (s). */
+    blur: 14,
+    blurDuration: 1.2,
+    /** Second of the video (counted from its start) at which the title letters begin to rise. */
+    titleAt: 6,
   },
 
   // ---- Copy ------------------------------------------------------------------

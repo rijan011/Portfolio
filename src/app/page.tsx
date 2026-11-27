@@ -34,13 +34,11 @@ export default function Home() {
   return (
     <PageTransition>
       <div className="relative">
-        {/* One of these shows: <Hero> from tablet width up, <MobileHero> on phones. Both pin while
-            scrolling plays the hero video, then the page slides up over them on solid paper. */}
+        {/* One of these shows: <Hero> from tablet width up, <MobileHero> on phones. */}
         <Hero />
         <MobileHero />
 
-        {/* Pulled up one screen so it rides over the pinned hero (see Hero.tsx / MobileHero.tsx) */}
-        <div className="relative z-10 -mt-[100svh] bg-bg">
+        <div className="relative z-10 bg-bg">
           <Statement />
         </div>
 

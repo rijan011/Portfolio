@@ -9,9 +9,7 @@ import { site } from "@/content/site";
 import { introConfig as C } from "./introConfig";
 import { GrowTitle, Letters, isDesktop, settle } from "./Hero";
 import { isSlowConnection } from "@/lib/network";
-import { createVideoScrubber } from "./scrollScene";
-
-const S = C.scroll;
+import { createAutoplayVideo, endingShadeStyle, playEnding } from "./heroVideo";
 
 /** Phones only (below md). Tablets and desktops get <Hero>. */
 const isPhone = () => !isDesktop();
@@ -32,22 +30,17 @@ const BOTTOM_RESERVE = 96;
  * So the place the animation ends is the place the word stays, whatever the browser's
  * toolbars, scrolling or viewport height do.
  *
- * Then the same scroll scene as desktop: the hero pins (CSS sticky, which stays steady with
- * phone toolbars), the words fade, scrolling plays the video where it is, and "It's time to
- * grow" rises over it. The video itself never moves or zooms.
+ * Then the video plays by itself on a loop, and the page scrolls normally.
  */
 export function MobileHero() {
   const root = useRef<HTMLElement>(null);
-  const track = useRef<HTMLDivElement>(null); // scroll room for the scene
   const media = useRef<HTMLDivElement>(null);
-  const shade = useRef<HTMLDivElement>(null); // darkens the video under the title
-  const row1 = useRef<HTMLDivElement>(null);
-  const row2 = useRef<HTMLDivElement>(null);
-  const grow = useRef<HTMLDivElement>(null);
   const w1 = useRef<HTMLSpanElement>(null);
   const w2 = useRef<HTMLSpanElement>(null);
   const ui = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const shade = useRef<HTMLDivElement>(null); // darkens the blurred last frame under the title
+  const grow = useRef<HTMLDivElement>(null);
   const lenis = useLenis();
   const [running, setRunning] = useState(
     () => typeof document !== "undefined" && document.documentElement.classList.contains("intro-run") && isPhone(),
@@ -93,43 +86,17 @@ export function MobileHero() {
     else lenis.start();
   }, [lenis, running]);
 
-  // Scroll scene (every visit). Reduced motion: no scene, the poster and words stay.
+  // Hero video plays once by itself (every visit), then blurs into "It's time to grow".
+  // Reduced motion: the poster stays.
   useGSAP(
-    () => {
+    (_ctx, contextSafe) => {
       if (!isPhone()) return;
       gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
         const v = videoRef.current;
-        const scrub = v && !isSlowConnection() && C.videoMobile ? createVideoScrubber(v, C.videoMobile) : null;
-        if (!scrub) setNoVideo(true);
-        const growLetters = gsap.utils.toArray<HTMLElement>("[data-grow]", grow.current);
-        const title = S.titleTo - S.titleFrom;
-        // Hidden pose of every title letter (a staggered fromTo in a scrubbed timeline only
-        // applies its start values to the first letter).
-        gsap.set(growLetters, { yPercent: 105, rotationX: -75, opacity: 0, transformOrigin: "50% 100%" });
-
-        // Scrub with a little lag: smooths uneven touch scrolling, and the video follows the
-        // smoothed timeline (onUpdate), not the raw scroll.
-        const tl = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: track.current,
-            start: "top top",
-            end: () => `+=${window.innerHeight * S.screensMobile}`,
-            scrub: 0.5,
-            invalidateOnRefresh: true,
-          },
-          onUpdate: () => scrub?.set(tl.progress() / S.videoEnd),
-        });
-        tl.set({}, {}, 1)
-          .to([row1.current, row2.current, ui.current], { opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power1.in" }, 0)
-          .to(
-            growLetters,
-            { yPercent: 0, rotationX: 0, opacity: 1, duration: title * 0.55, stagger: (title * 0.45) / growLetters.length, ease: "power3.out" },
-            S.titleFrom,
-          )
-          .to(shade.current, { opacity: 1, duration: title, ease: "power1.inOut" }, S.titleFrom - 0.04);
-
-        return () => scrub?.kill();
+        const ending = contextSafe!(() => v && playEnding(v, shade.current, grow.current));
+        const video = v && !isSlowConnection() && C.videoMobile ? createAutoplayVideo(v, C.videoMobile, v, ending) : null;
+        if (!video) setNoVideo(true);
+        return () => video?.kill();
       });
     },
     { scope: root },
@@ -251,13 +218,10 @@ export function MobileHero() {
   const word = "[font-family:var(--brand-font)] text-[length:var(--mword)] leading-[0.85] uppercase";
 
   return (
-    // Scroll track: the hero is pinned (sticky) while the room below it scrolls by, then the
-    // page slides up over it (the block after the hero pulls itself up by a screen, see page.tsx).
-    <div ref={track} className="relative md:hidden" style={{ "--scene": S.screensMobile } as React.CSSProperties}>
       <section
         ref={root}
         aria-labelledby="mhero-h"
-        className="sticky top-0 min-h-svh overflow-hidden bg-[var(--intro-bg)] pt-[calc(env(safe-area-inset-top)+24px)] pb-[calc(env(safe-area-inset-bottom)+96px)] text-[var(--intro-fg)]"
+        className="relative min-h-svh md:hidden overflow-hidden bg-[var(--intro-bg)] pt-[calc(env(safe-area-inset-top)+24px)] pb-[calc(env(safe-area-inset-bottom)+96px)] text-[var(--intro-fg)]"
         style={
           {
             // Big wordmark: BHATTARAI spans most of the screen width.
@@ -273,7 +237,7 @@ export function MobileHero() {
         </h1>
 
         {/* RIJAN, top left (beside the Menu button) */}
-        <div ref={row1} style={{ paddingInline: EDGE }}>
+        <div style={{ paddingInline: EDGE }}>
           <span ref={w1} aria-hidden="true" data-intro className={`inline-block ${word}`}>
             <Letters word={C.words[0]} />
           </span>
@@ -294,18 +258,18 @@ export function MobileHero() {
                 preload="none"
               />
             )}
+            <div ref={shade} aria-hidden="true" className="absolute inset-0 z-[2] bg-night/40 opacity-0" style={endingShadeStyle} />
             {/* Soft top and bottom edges so the clip melts into the dark background */}
-            <div ref={shade} aria-hidden="true" className="absolute inset-0 z-[2] bg-night/45 opacity-0" />
             <div aria-hidden="true" className="absolute inset-0 z-[2] bg-[linear-gradient(to_bottom,var(--intro-bg),transparent_14%,transparent_86%,var(--intro-bg))]" />
           </div>
-          {/* Closing title, centred over the video */}
+          {/* Ending title, centred over the video, shown once it has played */}
           <div ref={grow} className="pointer-events-none absolute inset-0 z-[3] grid place-items-center motion-reduce:hidden">
             <GrowTitle className="text-center [font-family:var(--brand-font)] text-[length:min(12vw,4.5rem)] leading-[0.9] text-[var(--intro-fg)] uppercase" />
           </div>
         </div>
 
         {/* BHATTARAI, right aligned under the video */}
-        <div ref={row2} className="mt-[calc(2rem+var(--fill,0px)*0.5)] flex justify-end" style={{ paddingInline: EDGE }}>
+        <div className="mt-[calc(2rem+var(--fill,0px)*0.5)] flex justify-end" style={{ paddingInline: EDGE }}>
           <span ref={w2} aria-hidden="true" data-intro className={`inline-block ${word}`}>
             <Letters word={C.words[1]} />
           </span>
@@ -323,8 +287,5 @@ export function MobileHero() {
           </div>
         </div>
       </section>
-      {/* Scroll room: the scene, plus one screen for the page to slide over the pinned hero */}
-      <div aria-hidden="true" className="h-[calc(var(--scene)*100svh+100svh)] motion-reduce:h-svh" />
-    </div>
   );
 }
