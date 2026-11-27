@@ -97,26 +97,43 @@ export const introConfig = {
 
   // ---- Media -----------------------------------------------------------------
   /**
-   * HERO VIDEO: 3D rendered clip behind the wordmark. Plays once when the intro opens,
-   * then rests on its last frame (desktop and phone heroes). Compressed H.264 with
-   * faststart: 1280px for desktop (~580 KB), 854px for phones (~300 KB). Skipped on
-   * slow connections (lib/network.ts); the poster stays. Source: media-originals/.
+   * HERO VIDEO: a glass dome lifted off a young plant. It never plays by itself: the
+   * scroll drives it (forward when scrolling down, in reverse when scrolling up), see
+   * `scroll` below. Every 3rd frame is a key frame so any frame shows at once, and the
+   * clip is trimmed to the 5.7s that move. Re-encode from media-originals/ with
+   * scripts/scroll-video/encode.mjs. Each screen loads one size, so it is never stretched:
+   * 4K for screens over ~2000 device pixels wide (Retina laptops, big monitors, ~8 MB),
+   * 1920px for the rest (~3.8 MB), 1280px for phones (~2.3 MB).
+   * Skipped on slow connections and with reduced motion (the poster stays).
    */
-  video: "/videos/hero/sphere-1280.mp4",
-  videoMobile: "/videos/hero/sphere-854.mp4",
-  /**
-   * POSTER / FALLBACK IMAGE:
-   * Loaded first for instant LCP speed, and serves as the background while the video buffers.
-   * Options available in /public/images/hero/:
-   * - "/images/hero/sphere-first-frame.jpg"         -> first frame of the hero video (seamless hand-over; keep in sync with the video)
-   * - "/images/hero/hero-glass-sphere.jpg"         -> 3D optical glass sphere with amber caustics
-   * - "/images/hero/hero-architectural-studio.jpg" -> Moody developer studio overlooking Kathmandu dusk
-   * - "/images/hero/hero-himalayan-horizon.jpg"    -> Dramatic Himalayan mountain ridge at twilight
-   * - "/images/hero/hero-refractive-waves.jpg"     -> Abstract frosted glass waves & warm rim lighting
-   */
-  poster: "/images/hero/sphere-first-frame.jpg",
+  video: "/videos/hero/grow-1920.mp4",
+  videoLarge: "/videos/hero/grow-3840.mp4",
+  /** Device pixels across the screen above which videoLarge is used. */
+  videoLargeFrom: 2000,
+  videoMobile: "/videos/hero/grow-1280.mp4",
+  /** First frame of the 4K hero video (seamless hand-over; written by the same encode script). next/image resizes it per screen. */
+  poster: "/images/hero/grow-first-frame.jpg",
   mediaAlt: "Rijan Bhattarai, full-stack developer and SEO expert in Kathmandu",
   mediaPosition: "50% 50%",
+
+  // ---- Scroll scene ------------------------------------------------------------
+  /**
+   * After the intro the hero stays pinned while scrolling plays the video (it never moves
+   * or zooms), then "It's time to grow" rises into the middle as the video ends. The page
+   * then slides up over it as usual.
+   */
+  scroll: {
+    /** Lines of the closing title (shown centred, one under the other). */
+    lines: ["It's time", "to grow"] as const,
+    /** Scroll length of the scene, in screen heights. */
+    screens: 2.6,
+    screensMobile: 2.2,
+    /** Share of the scene that plays the video; the rest holds the last frame with the title. */
+    videoEnd: 0.74,
+    /** Title letters rise in over this part of the scene (as the video reaches its end). */
+    titleFrom: 0.64,
+    titleTo: 0.9,
+  },
 
   // ---- Copy ------------------------------------------------------------------
   description: "Full-Stack Web Developer & AEO/GEO Strategist in Kathmandu, Nepal",

@@ -8,6 +8,28 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { site } from "@/content/site";
 import { introConfig as C } from "./introConfig";
 import { isSlowConnection } from "@/lib/network";
+import { createVideoScrubber, pickVideo } from "./scrollScene";
+
+const S = C.scroll;
+
+/** "It's time / to grow": letters for the scroll scene's closing title (data-grow, not the intro's data-letter). */
+export function GrowTitle({ className = "" }: { className?: string }) {
+  return (
+    <p className={className}>
+      <span className="sr-only">{S.lines.join(" ")}</span>
+      {S.lines.map((line) => (
+        <span key={line} aria-hidden="true" className="block overflow-hidden pb-[0.08em] [perspective:800px]">
+          {Array.from(line).map((ch, i) => (
+            // opacity-0: hidden from the first paint, so it never shows during the intro. The scroll scene reveals it.
+            <span key={i} data-grow className="inline-block whitespace-pre opacity-0 will-change-transform">
+              {ch}
+            </span>
+          ))}
+        </span>
+      ))}
+    </p>
+  );
+}
 
 /** Animated letters: hidden from assistive tech (the h1 carries the real label). */
 export function Letters({ word }: { word: string }) {
@@ -43,6 +65,10 @@ function safeInsets() {
  * Home hero with the intro. The same two word elements travel the whole way:
  * centred line -> spread to the edges -> top-left / bottom-right corners,
  * while the dark screen opens from the centre in a squircle zoom.
+ *
+ * Then the scroll scene: the hero stays pinned while scrolling plays the video (and rewinds
+ * it on the way up), the wordmark drifts off and "It's time to grow" rises into the middle.
+ * The video itself never moves or zooms. The page then slides up over it.
  * Settings live in introConfig.ts.
  */
 /** The desktop/tablet hero only runs at md and up; phones get <MobileHero>. */
@@ -50,10 +76,14 @@ function safeInsets() {
 export const isDesktop = () => window.matchMedia("(width >= 48rem)").matches;
 
 export function Hero() {
-  const root = useRef<HTMLElement>(null);
+  const root = useRef<HTMLElement>(null); // scroll track (tall)
+  const stage = useRef<HTMLDivElement>(null); // pinned screen
+  const shade = useRef<HTMLDivElement>(null); // darkens the video under the title
   const media = useRef<HTMLDivElement>(null); // clipped aperture
-  const mediaInner = useRef<HTMLDivElement>(null); // intro zoom
+  const mediaInner = useRef<HTMLDivElement>(null);
   const dim = useRef<HTMLDivElement>(null);
+  const fg = useRef<HTMLDivElement>(null); // wordmark + tagline, leave on scroll
+  const grow = useRef<HTMLDivElement>(null);
   const w1 = useRef<HTMLSpanElement>(null);
   const w2 = useRef<HTMLSpanElement>(null);
   const ui = useRef<HTMLDivElement>(null);
@@ -62,75 +92,8 @@ export function Hero() {
   const [running, setRunning] = useState(
     () => typeof document !== "undefined" && document.documentElement.classList.contains("intro-run") && isDesktop(),
   );
-
-  // The hero video plays once: it starts when the opening begins (or at once when there
-  // is no intro), then stops on its last frame and is never restarted.
-  const videoEnded = useRef(false);
-  const videoRevealed = useRef(false);
-  const skipVideo = useRef(false);
+  // Slow mobile data / Data Saver: keep the still poster and never download the clip.
   const [noVideo, setNoVideo] = useState(false);
-  const playVideo = () => {
-    const v = videoRef.current;
-    if (!v || skipVideo.current || videoEnded.current || v.ended || !isDesktop()) return;
-    const introHolding = document.documentElement.classList.contains("intro-run") && !videoRevealed.current;
-    if (introHolding) return;
-    v.defaultMuted = true;
-    v.muted = true;
-    v.play().catch(() => {
-      // Autoplay was blocked by browser policy; the first user gesture below retries.
-    });
-  };
-
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v || !isDesktop()) return;
-
-    // Slow mobile data / Data Saver: keep the still poster and never download the clip.
-    if (isSlowConnection()) {
-      skipVideo.current = true;
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the browser's connection info
-      setNoVideo(true);
-      return;
-    }
-    // Buffer the clip right away so it is ready when the intro opens. The poster is its
-    // first frame, so there is no visible change while it loads.
-    v.preload = "auto";
-    v.load();
-
-    const tryPlay = () => playVideo();
-    const onEnded = () => {
-      videoEnded.current = true;
-    };
-    v.addEventListener("ended", onEnded);
-
-    tryPlay();
-    v.addEventListener("loadedmetadata", tryPlay);
-    v.addEventListener("canplay", tryPlay);
-
-    // If browser policy requires user interaction, start on first interaction anywhere
-    const onUserGesture = () => {
-      tryPlay();
-      window.removeEventListener("pointerdown", onUserGesture);
-      window.removeEventListener("touchstart", onUserGesture);
-      window.removeEventListener("scroll", onUserGesture);
-      window.removeEventListener("keydown", onUserGesture);
-    };
-
-    window.addEventListener("pointerdown", onUserGesture, { once: true, passive: true });
-    window.addEventListener("touchstart", onUserGesture, { once: true, passive: true });
-    window.addEventListener("scroll", onUserGesture, { once: true, passive: true });
-    window.addEventListener("keydown", onUserGesture, { once: true, passive: true });
-
-    return () => {
-      v.removeEventListener("ended", onEnded);
-      v.removeEventListener("loadedmetadata", tryPlay);
-      v.removeEventListener("canplay", tryPlay);
-      window.removeEventListener("pointerdown", onUserGesture);
-      window.removeEventListener("touchstart", onUserGesture);
-      window.removeEventListener("scroll", onUserGesture);
-      window.removeEventListener("keydown", onUserGesture);
-    };
-  }, []);
 
   // Hold scrolling while the intro plays.
   useEffect(() => {
@@ -142,9 +105,54 @@ export function Hero() {
   useGSAP(
     (_ctx, contextSafe) => {
       if (!isDesktop()) return; // phones: <MobileHero> runs the intro
-      // Scroll behaviour on every visit: the hero dims and slowly zooms as content rides over it.
-      gsap.to(dim.current, { opacity: 0.7, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } });
-      gsap.to(media.current, { scale: 1.08, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } });
+      const stageH = () => stage.current!.clientHeight;
+
+      // After the scene the page slides up over the pinned hero, which dims under it.
+      gsap.to(dim.current, {
+        opacity: 0.7,
+        ease: "none",
+        scrollTrigger: { trigger: root.current, start: () => `top+=${stageH() * S.screens} top`, end: () => `+=${stageH()}`, scrub: true, invalidateOnRefresh: true },
+      });
+
+      // Scroll scene (every visit). Reduced motion: no scene, the poster and wordmark stay.
+      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+        const v = videoRef.current;
+        const scrub = v && !isSlowConnection() ? createVideoScrubber(v, pickVideo(C.video, C.videoLarge, C.videoLargeFrom)) : null;
+        if (!scrub) setNoVideo(true);
+        const growLetters = gsap.utils.toArray<HTMLElement>("[data-grow]", grow.current);
+        const title = S.titleTo - S.titleFrom;
+        // Hidden pose of every title letter (a staggered fromTo in a scrubbed timeline only
+        // applies its start values to the first letter).
+        gsap.set(growLetters, { yPercent: 105, rotationX: -75, opacity: 0, transformOrigin: "50% 100%" });
+
+        // One timeline over the whole scene, scrubbed by the scroll (Lenis already smooths the
+        // wheel). Its length is exactly 1, so every position below is a share of the scene.
+        gsap
+          .timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: root.current,
+              start: "top top",
+              end: () => `+=${stageH() * S.screens}`,
+              scrub: true,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => scrub?.set(self.progress / S.videoEnd),
+            },
+          })
+          .set({}, {}, 1)
+          // Wordmark + tagline drift up and blur away as the video starts.
+          .to(fg.current, { opacity: 0, y: () => -stageH() * 0.06, filter: "blur(10px)", duration: 0.16, ease: "power1.in" }, 0)
+          // "It's time to grow": letters flip up out of their line, one after another.
+          .to(
+            growLetters,
+            { yPercent: 0, rotationX: 0, opacity: 1, duration: title * 0.55, stagger: (title * 0.45) / growLetters.length, ease: "power3.out" },
+            S.titleFrom,
+          )
+          // A soft shade comes up behind the title so the cream letters read on the light video.
+          .to(shade.current, { opacity: 1, duration: title, ease: "power1.inOut" }, S.titleFrom - 0.04);
+
+        return () => scrub?.kill();
+      });
 
       const html = document.documentElement;
       if (!html.classList.contains("intro-run")) return;
@@ -180,10 +188,10 @@ export function Hero() {
         if (cancelled) return;
         const a = w1.current!;
         const b = w2.current!;
-        const letters = gsap.utils.toArray<HTMLElement>("[data-letter]", root.current);
+        const letters = gsap.utils.toArray<HTMLElement>("[data-letter]", stage.current);
         const uiEls = gsap.utils.toArray<HTMLElement>("[data-ui]", ui.current);
         const vw = window.innerWidth;
-        const vh = root.current!.clientHeight;
+        const vh = stage.current!.clientHeight;
         const ins = safeInsets();
         const edge = C.edgeDesktop;
 
@@ -228,8 +236,6 @@ export function Hero() {
             gsap.set(letters, { clearProps: "transform,opacity" });
             gsap.set(media.current, { clearProps: "clipPath,visibility,opacity" });
             finish();
-            videoRevealed.current = true;
-            playVideo();
           },
         });
 
@@ -245,10 +251,6 @@ export function Hero() {
           .addLabel("travel", `spread+=${C.spreadDuration - C.travelOverlap}`)
           .to([a, b], { x: 0, y: 0, scale: 1, duration: C.travel, ease: C.easeTravel }, "travel")
           .to(mask, { p: 0, duration: C.travel, ease: C.easeTravel, onUpdate: paint }, "travel")
-          .call(() => {
-            videoRevealed.current = true;
-            playVideo();
-          }, [], "travel")
           .fromTo(
             media.current,
             { autoAlpha: 0 },
@@ -286,9 +288,11 @@ export function Hero() {
   );
 
   return (
+    // Scroll track: the stage stays pinned through the scene, then for one more screen while the
+    // page slides up over it (the block after the hero pulls itself up by a screen, see page.tsx).
     <section
       ref={root}
-      className="sticky top-0 z-0 hidden h-dvh overflow-hidden bg-[var(--intro-bg)] text-[var(--intro-fg)] [--edge:var(--edge-d)] md:block"
+      className="relative z-0 hidden md:block"
       style={
         {
           "--edge-d": `${C.edgeDesktop}px`,
@@ -296,69 +300,81 @@ export function Hero() {
           "--intro-bg": C.colors.background,
           "--intro-fg": C.colors.text,
           "--brand-font": C.fontFamily,
+          "--scene": S.screens,
         } as React.CSSProperties
       }
     >
-      <div ref={media} data-intro className="absolute inset-0">
-        <div ref={mediaInner} className="absolute inset-0">
-          {/* Poster first (also the LCP image and the fallback); video plays on top if configured */}
-          <Image src={C.poster} alt={C.mediaAlt} fill priority sizes="100vw" className="object-cover" style={{ objectPosition: C.mediaPosition }} />
-          {C.video && !noVideo && (
-            <video
-              ref={videoRef}
-              aria-hidden="true"
-              className="absolute inset-0 size-full object-cover z-[1]"
-              style={{ objectPosition: C.mediaPosition }}
-              muted
-              playsInline
-              preload="none"
-              onCanPlay={playVideo}
-              onLoadedData={playVideo}
-            >
-              <source src={C.video} type="video/mp4" />
-            </video>
-          )}
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-night/45 via-night/5 to-night/60" />
-      </div>
-      <div ref={dim} aria-hidden="true" className="pointer-events-none absolute inset-0 bg-bg opacity-0" />
-
-      <h1 className="absolute inset-0">
-        <span className="sr-only">
-          {C.label}, {site.headline}
-        </span>
-        <span
-          ref={w1}
-          aria-hidden="true"
-          data-intro
-          className="absolute top-[calc(env(safe-area-inset-top)+var(--edge))] left-[calc(env(safe-area-inset-left)+var(--edge))] block [font-family:var(--brand-font)] text-[length:var(--word)] leading-[0.85] whitespace-nowrap uppercase"
-        >
-          <Letters word={C.words[0]} />
-        </span>
-        <span
-          ref={w2}
-          aria-hidden="true"
-          data-intro
-          className="absolute right-[calc(env(safe-area-inset-right)+var(--edge))] bottom-[calc(env(safe-area-inset-bottom)+var(--edge))] block [font-family:var(--brand-font)] text-[length:var(--word)] leading-[0.85] whitespace-nowrap uppercase"
-        >
-          <Letters word={C.words[1]} />
-        </span>
-      </h1>
-
-      {/* Tagline + CTA: tablets -> above BHATTARAI; large screens -> beside it */}
       <div
-        ref={ui}
-        data-intro
-        className="absolute bottom-[calc(env(safe-area-inset-bottom)+var(--edge)+var(--word)*0.85+1.75rem)] left-[calc(env(safe-area-inset-left)+var(--edge))] max-w-xs lg:bottom-[calc(env(safe-area-inset-bottom)+var(--edge))] lg:max-w-sm"
+        ref={stage}
+        className="sticky top-0 h-dvh overflow-hidden bg-[var(--intro-bg)] text-[var(--intro-fg)] [--edge:var(--edge-d)]"
       >
-        <p data-ui aria-hidden="true" className="text-lg leading-snug opacity-90 sm:text-xl">
-          {C.description}
-        </p>
-        <div data-ui className="mt-5">
-          <ButtonLink href={C.cta.href} variant="light">
-            {C.cta.label}
-          </ButtonLink>
+        {/* isolate: keeps the video's z-index inside this layer, so the title paints above it */}
+        <div ref={media} data-intro className="absolute inset-0 isolate">
+          <div ref={mediaInner} className="absolute inset-0">
+            {/* Poster first (also the LCP image and the fallback); the scroll-driven video sits on top */}
+            <Image src={C.poster} alt={C.mediaAlt} fill priority quality={90} sizes="100vw" className="object-cover" style={{ objectPosition: C.mediaPosition }} />
+            {C.video && !noVideo && (
+              <video
+                ref={videoRef}
+                aria-hidden="true"
+                className="absolute inset-0 z-[1] size-full object-cover"
+                style={{ objectPosition: C.mediaPosition }}
+                muted
+                playsInline
+                preload="none"
+              />
+            )}
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-b from-night/45 via-night/5 to-night/60" />
+          <div ref={shade} aria-hidden="true" className="absolute inset-0 z-[2] bg-[radial-gradient(ellipse_at_center,rgb(17_18_4/0.55),rgb(17_18_4/0.3)_70%)] opacity-0" />
         </div>
+
+        {/* Closing title in the very middle, hidden until the scene reaches it */}
+        <div ref={grow} className="pointer-events-none absolute inset-0 grid place-items-center motion-reduce:hidden">
+          <GrowTitle className="text-center [font-family:var(--brand-font)] text-[length:clamp(3rem,9.5vw,10.5rem)] leading-[0.9] text-[var(--intro-fg)] uppercase" />
+        </div>
+
+        {/* Wordmark + tagline: leave as the scene starts */}
+        <div ref={fg} className="absolute inset-0">
+          <h1 className="absolute inset-0">
+            <span className="sr-only">
+              {C.label}, {site.headline}
+            </span>
+            <span
+              ref={w1}
+              aria-hidden="true"
+              data-intro
+              className="absolute top-[calc(env(safe-area-inset-top)+var(--edge))] left-[calc(env(safe-area-inset-left)+var(--edge))] block [font-family:var(--brand-font)] text-[length:var(--word)] leading-[0.85] whitespace-nowrap uppercase"
+            >
+              <Letters word={C.words[0]} />
+            </span>
+            <span
+              ref={w2}
+              aria-hidden="true"
+              data-intro
+              className="absolute right-[calc(env(safe-area-inset-right)+var(--edge))] bottom-[calc(env(safe-area-inset-bottom)+var(--edge))] block [font-family:var(--brand-font)] text-[length:var(--word)] leading-[0.85] whitespace-nowrap uppercase"
+            >
+              <Letters word={C.words[1]} />
+            </span>
+          </h1>
+
+          {/* Tagline + CTA: tablets -> above BHATTARAI; large screens -> beside it */}
+          <div
+            ref={ui}
+            data-intro
+            className="absolute bottom-[calc(env(safe-area-inset-bottom)+var(--edge)+var(--word)*0.85+1.75rem)] left-[calc(env(safe-area-inset-left)+var(--edge))] max-w-xs lg:bottom-[calc(env(safe-area-inset-bottom)+var(--edge))] lg:max-w-sm"
+          >
+            <p data-ui aria-hidden="true" className="text-lg leading-snug opacity-90 sm:text-xl">
+              {C.description}
+            </p>
+            <div data-ui className="mt-5">
+              <ButtonLink href={C.cta.href} variant="light">
+                {C.cta.label}
+              </ButtonLink>
+            </div>
+          </div>
+        </div>
+        <div ref={dim} aria-hidden="true" className="pointer-events-none absolute inset-0 bg-bg opacity-0" />
       </div>
 
       {process.env.NODE_ENV === "development" && (
@@ -376,6 +392,9 @@ export function Hero() {
           Replay intro (dev)
         </button>
       )}
+
+      {/* Scroll room: the scene, plus one screen for the page to slide over the pinned hero */}
+      <div aria-hidden="true" className="h-[calc(var(--scene)*100svh+100svh)] motion-reduce:h-svh" />
     </section>
   );
 }

@@ -32,6 +32,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    // 75 for most images; 90 for the full-screen hero poster, which is softer at 75 on large screens.
+    qualities: [75, 90],
     // Optimised images stay in browser and CDN caches for a week (default is 4 hours),
     // so repeat visits on slow mobile data don't fetch them again.
     minimumCacheTTL: 604800,

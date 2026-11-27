@@ -7,8 +7,11 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { site } from "@/content/site";
 import { introConfig as C } from "./introConfig";
-import { Letters, isDesktop, settle } from "./Hero";
+import { GrowTitle, Letters, isDesktop, settle } from "./Hero";
 import { isSlowConnection } from "@/lib/network";
+import { createVideoScrubber } from "./scrollScene";
+
+const S = C.scroll;
 
 /** Phones only (below md). Tablets and desktops get <Hero>. */
 const isPhone = () => !isDesktop();
@@ -28,10 +31,19 @@ const BOTTOM_RESERVE = 96;
  * spacing, and the intro animates each word from the centre line *into* its flow position.
  * So the place the animation ends is the place the word stays, whatever the browser's
  * toolbars, scrolling or viewport height do.
+ *
+ * Then the same scroll scene as desktop: the hero pins (CSS sticky, which stays steady with
+ * phone toolbars), the words fade, scrolling plays the video where it is, and "It's time to
+ * grow" rises over it. The video itself never moves or zooms.
  */
 export function MobileHero() {
   const root = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null); // scroll room for the scene
   const media = useRef<HTMLDivElement>(null);
+  const shade = useRef<HTMLDivElement>(null); // darkens the video under the title
+  const row1 = useRef<HTMLDivElement>(null);
+  const row2 = useRef<HTMLDivElement>(null);
+  const grow = useRef<HTMLDivElement>(null);
   const w1 = useRef<HTMLSpanElement>(null);
   const w2 = useRef<HTMLSpanElement>(null);
   const ui = useRef<HTMLDivElement>(null);
@@ -40,45 +52,8 @@ export function MobileHero() {
   const [running, setRunning] = useState(
     () => typeof document !== "undefined" && document.documentElement.classList.contains("intro-run") && isPhone(),
   );
-
-  // Video: plays once when the opening begins (or straight away without the intro), then rests on its last frame.
-  const videoEnded = useRef(false);
-  const videoRevealed = useRef(false);
-  const skipVideo = useRef(false);
+  // Slow mobile data / Data Saver: keep the still poster and never download the clip.
   const [noVideo, setNoVideo] = useState(false);
-  const playVideo = () => {
-    const v = videoRef.current;
-    if (!v || skipVideo.current || videoEnded.current || v.ended || !isPhone()) return;
-    if (document.documentElement.classList.contains("intro-run") && !videoRevealed.current) return;
-    v.muted = true;
-    v.play().catch(() => {});
-  };
-
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v || !isPhone()) return;
-    // Slow mobile data / Data Saver: keep the still poster and never download the clip.
-    if (isSlowConnection()) {
-      skipVideo.current = true;
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the browser's connection info
-      setNoVideo(true);
-      return;
-    }
-    // Buffer the small phone clip during the intro so it is ready when the video opens.
-    // Buffer the clip right away so it is ready when the intro opens. The poster is its
-    // first frame, so there is no visible change while it loads.
-    v.preload = "auto";
-    v.load();
-    const onEnded = () => (videoEnded.current = true);
-    const onGesture = () => playVideo();
-    v.addEventListener("ended", onEnded);
-    window.addEventListener("touchstart", onGesture, { once: true, passive: true });
-    playVideo();
-    return () => {
-      v.removeEventListener("ended", onEnded);
-      window.removeEventListener("touchstart", onGesture);
-    };
-  }, []);
 
   /**
    * Fit the layout to the screen once: measure the empty space left under the button and
@@ -117,6 +92,48 @@ export function MobileHero() {
     if (running) lenis.stop();
     else lenis.start();
   }, [lenis, running]);
+
+  // Scroll scene (every visit). Reduced motion: no scene, the poster and words stay.
+  useGSAP(
+    () => {
+      if (!isPhone()) return;
+      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+        const v = videoRef.current;
+        const scrub = v && !isSlowConnection() && C.videoMobile ? createVideoScrubber(v, C.videoMobile) : null;
+        if (!scrub) setNoVideo(true);
+        const growLetters = gsap.utils.toArray<HTMLElement>("[data-grow]", grow.current);
+        const title = S.titleTo - S.titleFrom;
+        // Hidden pose of every title letter (a staggered fromTo in a scrubbed timeline only
+        // applies its start values to the first letter).
+        gsap.set(growLetters, { yPercent: 105, rotationX: -75, opacity: 0, transformOrigin: "50% 100%" });
+
+        // Scrub with a little lag: smooths uneven touch scrolling, and the video follows the
+        // smoothed timeline (onUpdate), not the raw scroll.
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: track.current,
+            start: "top top",
+            end: () => `+=${window.innerHeight * S.screensMobile}`,
+            scrub: 0.5,
+            invalidateOnRefresh: true,
+          },
+          onUpdate: () => scrub?.set(tl.progress() / S.videoEnd),
+        });
+        tl.set({}, {}, 1)
+          .to([row1.current, row2.current, ui.current], { opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power1.in" }, 0)
+          .to(
+            growLetters,
+            { yPercent: 0, rotationX: 0, opacity: 1, duration: title * 0.55, stagger: (title * 0.45) / growLetters.length, ease: "power3.out" },
+            S.titleFrom,
+          )
+          .to(shade.current, { opacity: 1, duration: title, ease: "power1.inOut" }, S.titleFrom - 0.04);
+
+        return () => scrub?.kill();
+      });
+    },
+    { scope: root },
+  );
 
   useGSAP(
     (_ctx, contextSafe) => {
@@ -193,8 +210,6 @@ export function MobileHero() {
             gsap.set(letters, { clearProps: "transform,opacity" });
             gsap.set(box, { clearProps: "clipPath,visibility,opacity" });
             finish();
-            videoRevealed.current = true;
-            playVideo();
           },
         });
         tl.timeScale(C.mobileTimeScale);
@@ -208,10 +223,6 @@ export function MobileHero() {
           .addLabel("travel", `spread+=${C.spreadDuration - C.travelOverlap}`)
           .to([a, b], { x: 0, y: 0, scale: 1, duration: C.travel, ease: C.easeTravel }, "travel")
           .to(mask, { p: 0, duration: C.travel, ease: C.easeTravel, onUpdate: paint }, "travel")
-          .call(() => {
-            videoRevealed.current = true;
-            playVideo();
-          }, [], "travel")
           .fromTo(box, { autoAlpha: 0 }, { autoAlpha: 1, duration: C.mask.fadeDuration, ease: "none", immediateRender: false }, `travel+=${C.mask.fadeDelay}`)
           .call(() => html.classList.add("intro-ui"), [], `travel+=${C.travel * 0.6}`)
           .to(uiEls, { autoAlpha: 1, y: 0, duration: C.uiIn, stagger: C.uiStagger, ease: C.easeUi }, `travel+=${C.travel * 0.6}`);
@@ -240,70 +251,80 @@ export function MobileHero() {
   const word = "[font-family:var(--brand-font)] text-[length:var(--mword)] leading-[0.85] uppercase";
 
   return (
-    <section
-      ref={root}
-      aria-labelledby="mhero-h"
-      className="relative min-h-svh bg-[var(--intro-bg)] pt-[calc(env(safe-area-inset-top)+24px)] pb-[calc(env(safe-area-inset-bottom)+96px)] text-[var(--intro-fg)] md:hidden"
-      style={
-        {
-          // Big wordmark: BHATTARAI spans most of the screen width.
-          "--mword": "min(15.5vw, 5.5rem)",
-          "--intro-bg": C.colors.background,
-          "--intro-fg": C.colors.text,
-          "--brand-font": C.fontFamily,
-        } as React.CSSProperties
-      }
-    >
-      <h1 id="mhero-h" className="sr-only">
-        {C.label}, {site.headline}
-      </h1>
+    // Scroll track: the hero is pinned (sticky) while the room below it scrolls by, then the
+    // page slides up over it (the block after the hero pulls itself up by a screen, see page.tsx).
+    <div ref={track} className="relative md:hidden" style={{ "--scene": S.screensMobile } as React.CSSProperties}>
+      <section
+        ref={root}
+        aria-labelledby="mhero-h"
+        className="sticky top-0 min-h-svh overflow-hidden bg-[var(--intro-bg)] pt-[calc(env(safe-area-inset-top)+24px)] pb-[calc(env(safe-area-inset-bottom)+96px)] text-[var(--intro-fg)]"
+        style={
+          {
+            // Big wordmark: BHATTARAI spans most of the screen width.
+            "--mword": "min(15.5vw, 5.5rem)",
+            "--intro-bg": C.colors.background,
+            "--intro-fg": C.colors.text,
+            "--brand-font": C.fontFamily,
+          } as React.CSSProperties
+        }
+      >
+        <h1 id="mhero-h" className="sr-only">
+          {C.label}, {site.headline}
+        </h1>
 
-      {/* RIJAN, top left (beside the Menu button) */}
-      <div style={{ paddingInline: EDGE }}>
-        <span ref={w1} aria-hidden="true" data-intro className={`inline-block ${word}`}>
-          <Letters word={C.words[0]} />
-        </span>
-      </div>
-
-      {/* Video: full width, 16:10, so the wide clip is only slightly cropped at the sides */}
-      <div ref={media} data-intro className="relative mt-[calc(2.5rem+var(--fill,0px)*0.5)] aspect-[16/10] w-full overflow-hidden bg-black">
-        <Image src={C.poster} alt={C.mediaAlt} fill priority sizes="100vw" className="object-cover" style={{ objectPosition: C.mediaPosition }} />
-        {C.videoMobile && !noVideo && (
-          <video
-            ref={videoRef}
-            aria-hidden="true"
-            className="absolute inset-0 z-[1] size-full object-cover"
-            style={{ objectPosition: C.mediaPosition }}
-            muted
-            playsInline
-            preload="none"
-            onCanPlay={playVideo}
-          >
-            <source src={C.videoMobile} type="video/mp4" />
-          </video>
-        )}
-        {/* Soft top and bottom edges so the clip melts into the dark background */}
-        <div aria-hidden="true" className="absolute inset-0 z-[2] bg-[linear-gradient(to_bottom,var(--intro-bg),transparent_14%,transparent_86%,var(--intro-bg))]" />
-      </div>
-
-      {/* BHATTARAI, right aligned under the video */}
-      <div className="mt-[calc(2rem+var(--fill,0px)*0.5)] flex justify-end" style={{ paddingInline: EDGE }}>
-        <span ref={w2} aria-hidden="true" data-intro className={`inline-block ${word}`}>
-          <Letters word={C.words[1]} />
-        </span>
-      </div>
-
-      {/* Tagline + button */}
-      <div ref={ui} data-intro className="mt-10" style={{ paddingInline: EDGE }}>
-        <p data-ui className="max-w-[22rem] text-lg leading-snug opacity-90">
-          {C.description}
-        </p>
-        <div data-ui className="mt-6">
-          <ButtonLink href={C.cta.href} variant="light">
-            {C.cta.label}
-          </ButtonLink>
+        {/* RIJAN, top left (beside the Menu button) */}
+        <div ref={row1} style={{ paddingInline: EDGE }}>
+          <span ref={w1} aria-hidden="true" data-intro className={`inline-block ${word}`}>
+            <Letters word={C.words[0]} />
+          </span>
         </div>
-      </div>
-    </section>
+
+        {/* Video: full width, 16:10, so the wide clip is only slightly cropped at the sides */}
+        <div className="relative mt-[calc(2.5rem+var(--fill,0px)*0.5)]">
+          <div ref={media} data-intro className="relative aspect-[16/10] w-full overflow-hidden bg-black">
+            <Image src={C.poster} alt={C.mediaAlt} fill priority quality={90} sizes="100vw" className="object-cover" style={{ objectPosition: C.mediaPosition }} />
+            {C.videoMobile && !noVideo && (
+              <video
+                ref={videoRef}
+                aria-hidden="true"
+                className="absolute inset-0 z-[1] size-full object-cover"
+                style={{ objectPosition: C.mediaPosition }}
+                muted
+                playsInline
+                preload="none"
+              />
+            )}
+            {/* Soft top and bottom edges so the clip melts into the dark background */}
+            <div ref={shade} aria-hidden="true" className="absolute inset-0 z-[2] bg-night/45 opacity-0" />
+            <div aria-hidden="true" className="absolute inset-0 z-[2] bg-[linear-gradient(to_bottom,var(--intro-bg),transparent_14%,transparent_86%,var(--intro-bg))]" />
+          </div>
+          {/* Closing title, centred over the video */}
+          <div ref={grow} className="pointer-events-none absolute inset-0 z-[3] grid place-items-center motion-reduce:hidden">
+            <GrowTitle className="text-center [font-family:var(--brand-font)] text-[length:min(12vw,4.5rem)] leading-[0.9] text-[var(--intro-fg)] uppercase" />
+          </div>
+        </div>
+
+        {/* BHATTARAI, right aligned under the video */}
+        <div ref={row2} className="mt-[calc(2rem+var(--fill,0px)*0.5)] flex justify-end" style={{ paddingInline: EDGE }}>
+          <span ref={w2} aria-hidden="true" data-intro className={`inline-block ${word}`}>
+            <Letters word={C.words[1]} />
+          </span>
+        </div>
+
+        {/* Tagline + button */}
+        <div ref={ui} data-intro className="mt-10" style={{ paddingInline: EDGE }}>
+          <p data-ui className="max-w-[22rem] text-lg leading-snug opacity-90">
+            {C.description}
+          </p>
+          <div data-ui className="mt-6">
+            <ButtonLink href={C.cta.href} variant="light">
+              {C.cta.label}
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+      {/* Scroll room: the scene, plus one screen for the page to slide over the pinned hero */}
+      <div aria-hidden="true" className="h-[calc(var(--scene)*100svh+100svh)] motion-reduce:h-svh" />
+    </div>
   );
 }
