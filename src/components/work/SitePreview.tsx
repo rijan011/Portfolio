@@ -19,13 +19,16 @@ type Props = {
   className?: string;
   /** Above the fold: put the poster in the HTML and fetch it first (it is the LCP image). */
   priority?: boolean;
+  /** Start playing as soon as the page opens (the project's own page), even on slow data. */
+  autoPlay?: boolean;
 };
 
 /**
  * A real recording of a website scrolling from its loading screen to its footer, shown in a
  * browser window (or phone). It only downloads and plays while on screen, pauses when it
  * leaves, and has its own play / pause button. Reduced motion, Data Saver or slow (2G/3G)
- * mobile data: poster first, plays only on request.
+ * mobile data: poster first, plays only on request. With autoPlay (a project's own page) it
+ * starts right away and only reduced motion holds it back.
  */
 export function SitePreview({
   title,
@@ -37,6 +40,7 @@ export function SitePreview({
   href,
   className = "",
   priority = false,
+  autoPlay = false,
 }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -66,7 +70,7 @@ export function SitePreview({
   useEffect(() => {
     const quiet =
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      isSlowConnection();
+      (!autoPlay && isSlowConnection());
     if (quiet) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from browser settings
       setAuto(false);
@@ -84,35 +88,40 @@ export function SitePreview({
       v.duration > 0 &&
       v.buffered.length > 0 &&
       v.buffered.end(v.buffered.length - 1) >= v.duration - 0.5;
+    const start = () => {
+      if (detached) {
+        v.src = src;
+        detached = false;
+      }
+      v.preload = "auto";
+      v.play().catch(() => {});
+    };
+    // On the project's own page the visitor came to watch: play now, without waiting.
+    if (autoPlay) start();
     const io = new IntersectionObserver(
       ([entry]) => {
         window.clearTimeout(timer);
         if (entry.isIntersecting && !userPaused.current) {
-          timer = window.setTimeout(() => {
-            if (detached) {
-              v.src = src;
-              detached = false;
-            }
-            v.preload = "auto";
-            v.play().catch(() => {});
-          }, 500);
+          if (autoPlay) return start();
+          timer = window.setTimeout(start, 500);
         } else if (!entry.isIntersecting) {
           v.pause();
-          if (v.currentSrc && !fullyLoaded()) {
+          // Keep the download going on autoplay pages, so it resumes instantly on scroll back.
+          if (!autoPlay && v.currentSrc && !fullyLoaded()) {
             v.removeAttribute("src");
             v.load();
             detached = true;
           }
         }
       },
-      { threshold: 0.35 },
+      { threshold: autoPlay ? 0 : 0.35 },
     );
     io.observe(el);
     return () => {
       window.clearTimeout(timer);
       io.disconnect();
     };
-  }, [src]);
+  }, [src, autoPlay]);
 
   // Progress bar follows the recording (how far through the site tour it is).
   useEffect(() => {
@@ -174,7 +183,7 @@ export function SitePreview({
         muted
         loop
         playsInline
-        preload="none"
+        preload={autoPlay ? "auto" : "none"}
         aria-label={`Recording of ${title} in use`}
       />
     </>

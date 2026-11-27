@@ -21,6 +21,10 @@ const legacy: Record<string, string> = {
   "/work/articles-platform": "/work",
   "/work/business-websites": "/work",
   "/work/trekking-travel-guides": "/work",
+  // Ektukra projects taken off the portfolio (2026-11-27).
+  "/work/unspoken-poetry": "/work",
+  "/work/storyteller-nepal": "/work",
+  "/work/ektukra-quotes-nepal": "/work",
 };
 
 const nextConfig: NextConfig = {

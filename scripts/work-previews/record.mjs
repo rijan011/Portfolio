@@ -37,10 +37,6 @@ const PROJECTS = [
   { slug: "subina-aacharya", url: "https://subinaacharya.com.np/" },
   { slug: "ujjwal-rupakheti", url: "https://www.ujjwalrupakheti.com.np/" },
   { slug: "green-peace-lincoln-college", dir: process.env.GPLC_DIST ?? "Green Peace Lincon College/dist" },
-  // Next.js + MySQL projects, run locally (see README: "Recording the MySQL projects").
-  { slug: "unspoken-poetry", url: process.env.UNSPOKEN_URL ?? "http://localhost:3101/" },
-  { slug: "storyteller-nepal", url: process.env.STORYTELLER_URL ?? "http://localhost:3102/" },
-  { slug: "ektukra-quotes-nepal", url: process.env.QUOTES_URL ?? "http://localhost:3103/" },
   // App with a login: a scripted tour instead of a scroll. Point it at a DEMO copy (see README).
   { slug: "hotel-pashupati-pos", url: process.env.POS_DEMO_URL ?? "http://localhost:3104/login", tour: "tours/hotel-pashupati-pos.mjs", devices: ["desktop"] },
 ];

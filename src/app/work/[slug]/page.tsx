@@ -13,8 +13,8 @@ import { SitePreview } from "@/components/work/SitePreview";
 type Props = { params: Promise<{ slug: string }> };
 
 /** Summary plus stack when it fits Google's ~160 characters; otherwise the summary cut at a word. */
-function metaDescription(summary: string, stack: string[]) {
-  const full = `${summary} Built in Nepal by Rijan Bhattarai with ${stack.slice(0, 3).join(", ")}.`;
+function metaDescription(summary: string, stack: string[], partner?: boolean) {
+  const full = partner ? summary : `${summary} Built in Nepal by Rijan Bhattarai with ${stack.slice(0, 3).join(", ")}.`;
   if (full.length <= 160) return full;
   if (summary.length <= 160) return summary;
   return summary.slice(0, 157).replace(/\s+\S*$/, "") + "…";
@@ -28,9 +28,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getProject((await params).slug);
   if (!p) return {};
   // "<Project>: <type> Case Study | Rijan Bhattarai" when it fits ~60 characters, else the shorter form.
-  const long = `${p.title}: ${p.kind} Case Study`;
-  const title = long.length + " | Rijan Bhattarai".length <= 62 ? long : `${p.title}: Case Study`;
-  return buildMetadata({ title, description: metaDescription(p.summary, p.stack), path: `/work/${p.slug}` });
+  const long = p.partner ? `${p.title}: ${p.kind}` : `${p.title}: ${p.kind} Case Study`;
+  const title = long.length + " | Rijan Bhattarai".length <= 62 ? long : p.partner ? p.title : `${p.title}: Case Study`;
+  return buildMetadata({ title, description: metaDescription(p.summary, p.stack, p.partner), path: `/work/${p.slug}` });
 }
 
 export default async function CaseStudy({ params }: Props) {
@@ -51,7 +51,7 @@ export default async function CaseStudy({ params }: Props) {
       >
         <dl className="grid max-w-4xl grid-cols-2 gap-6 border-t border-line pt-6 sm:grid-cols-4">
           <div>
-            <dt className="text-sm text-fg-faint">Client</dt>
+            <dt className="text-sm text-fg-faint">{p.partner ? "Whose site" : "Client"}</dt>
             <dd className="mt-1">{p.client}</dd>
           </div>
           <div>
@@ -66,6 +66,7 @@ export default async function CaseStudy({ params }: Props) {
           </div>
         </dl>
         <div className="mt-8 flex flex-wrap items-center gap-3">
+          {p.partner && <span className="chip">Partner&apos;s own site, not built by me</span>}
           {p.url ? (
             <ButtonLink href={p.url}>Visit live site</ButtonLink>
           ) : (
@@ -77,7 +78,7 @@ export default async function CaseStudy({ params }: Props) {
       {p.preview && (
         <section aria-label={`${p.title} in motion`} className="px-4 pb-16 sm:px-8">
           <div className={`mx-auto grid max-w-7xl items-end gap-10 ${p.preview.mobile ? "lg:grid-cols-[1fr_17rem]" : ""}`}>
-            <SitePreview title={p.title} src={p.preview.desktop} poster={p.preview.poster} url={p.url} label={p.preview.label} priority />
+            <SitePreview title={p.title} src={p.preview.desktop} poster={p.preview.poster} url={p.url} label={p.preview.label} priority autoPlay />
             {p.preview.mobile && (
               <SitePreview
                 title={`${p.title} on a phone`}
@@ -85,6 +86,7 @@ export default async function CaseStudy({ params }: Props) {
                 poster={p.preview.posterMobile ?? p.preview.poster}
                 url={p.url}
                 device="mobile"
+                autoPlay
                 className="mx-auto w-full max-w-[17rem]"
               />
             )}
@@ -100,11 +102,11 @@ export default async function CaseStudy({ params }: Props) {
       <article className="px-4 sm:px-8">
         <div className="mx-auto max-w-7xl space-y-16">
           <section className="grid gap-8 border-t border-line pt-12 lg:grid-cols-[1fr_1.6fr]">
-            <h2 className="text-h2 font-light tracking-[-0.03em]">The problem</h2>
+            <h2 className="text-h2 font-light tracking-[-0.03em]">{p.partner ? "The goal" : "The problem"}</h2>
             <p className="max-w-[65ch] text-lg text-fg-dim">{p.challenge}</p>
           </section>
           <section className="grid gap-8 border-t border-line pt-12 lg:grid-cols-[1fr_1.6fr]">
-            <h2 className="text-h2 font-light tracking-[-0.03em]">What I built</h2>
+            <h2 className="text-h2 font-light tracking-[-0.03em]">{p.partner ? "Inside the site" : "What I built"}</h2>
             <ol className="max-w-[65ch] space-y-4 text-lg text-fg-dim">
               {p.approach.map((a, i) => (
                 <li key={a} className="grid grid-cols-[2rem_1fr] gap-2">
@@ -127,7 +129,7 @@ export default async function CaseStudy({ params }: Props) {
         </div>
       </article>
 
-      {(() => {
+      {!p.partner && (() => {
         const svc = p.relatedServices.map(getService).find((x) => x && x.tiers.length);
         const from = svc?.tiers[0];
         return (

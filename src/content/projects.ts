@@ -32,6 +32,8 @@ export type Project = {
   url?: string;
   preview?: Preview;
   relatedServices: string[];
+  /** A project partner's own site, shown on the Work page but not built by Rijan. */
+  partner?: boolean;
 };
 
 const preview = (slug: string): Preview => ({
@@ -66,27 +68,6 @@ export const projects: Project[] = [
     relatedServices: ["web-development", "local-seo"],
   },
   {
-    slug: "unspoken-poetry",
-    title: "Unspoken Poetry",
-    client: "Ektukra (unspoken.ektukra.com)",
-    year: "2026",
-    kind: "WordPress to Next.js rebuild",
-    summary:
-      "A rebuild of a Nepali poetry platform from WordPress and Elementor to Next.js with its own API and admin panel, keeping every URL and page.",
-    challenge:
-      "The WordPress site was slow and hard to extend. The rebuild had to keep the same look, flow and URLs so nothing was lost in search.",
-    approach: [
-      "Wrote a scraper that read every page of the live site and migrated the content: 46 poets, 62 poems, blogs, events and FAQs, with images and videos.",
-      "Rebuilt every page in Next.js 15 with the same URLs, and an Express REST API on MySQL.",
-      "Added an admin panel with login, so the team can publish poets, poems and events themselves.",
-    ],
-    stack: ["Next.js", "React", "Node.js", "Express", "MySQL"],
-    highlights: ["46 poets and 62 poems migrated", "Same URLs as the old site", "Admin panel"],
-    status: "built",
-    preview: preview("unspoken-poetry"),
-    relatedServices: ["nextjs-development", "technical-seo"],
-  },
-  {
     slug: "subina-aacharya",
     title: "Subina Aacharya Yoga",
     client: "Subina Aacharya, RYT-500 yoga instructor",
@@ -110,40 +91,20 @@ export const projects: Project[] = [
     relatedServices: ["web-development", "nextjs-development"],
   },
   {
-    slug: "storyteller-nepal",
-    title: "Storyteller Nepal",
-    client: "Storyteller Nepal",
-    year: "2026",
-    kind: "Website + admin panel",
-    summary:
-      "A storytelling community site built from a Figma design: events, locations, blogs, donations, nominations and storyteller sign-ups, with its own admin panel.",
-    challenge:
-      "The organisation runs events and campaigns across Nepal and needed one site to publish them, collect nominations and donations, and manage it all without a developer.",
-    approach: [
-      "Built the public site and admin panel in Next.js 15 from the 'Ektukra Designs' Figma file.",
-      "Wrote an Express API on MySQL with public, form and admin endpoints, documented in a data contract.",
-      "Added forms for nominations, storyteller sign-ups, donations and contact, all manageable from the admin panel.",
-    ],
-    stack: ["Next.js", "React", "Node.js", "Express", "MySQL"],
-    highlights: ["Figma to production", "Nominations + donations", "Admin panel"],
-    status: "built",
-    preview: preview("storyteller-nepal"),
-    relatedServices: ["nextjs-development", "web-development"],
-  },
-  {
     slug: "ujjwal-rupakheti",
     title: "Ujjwal Rupakheti",
-    client: "Ujjwal Rupakheti, web developer & SEO, Itahari",
+    client: "Ujjwal Rupakheti, my project partner",
     year: "2026",
-    kind: "SEO-led portfolio site",
+    kind: "Project partner's site",
+    partner: true,
     summary:
-      "A fast, static portfolio and service site for a developer in Itahari, built to rank: around a hundred pages of services, locations and guides.",
+      "The website of Ujjwal Rupakheti, a web developer and SEO in Itahari and my project partner. We team up on client projects; this is his own site, made and run by him.",
     challenge:
-      "A freelancer competing with agencies needed to show up for many specific searches (city, service, industry) without a heavy CMS slowing every page down.",
+      "Ujjwal works with businesses that compete with agencies, so his site has to show up for many specific searches (city, service, industry) and load fast without a heavy CMS.",
     approach: [
-      "Built a lightweight static site with a clean, editorial layout and subtle motion.",
-      "Created around a hundred focused pages: services, industries, locations, comparisons and blog guides, all internally linked.",
-      "Added a strict Content Security Policy, sitemap, robots file and an llms.txt file so AI assistants can read and cite the site.",
+      "A lightweight static site with a clean, editorial layout and subtle motion.",
+      "Around a hundred focused pages: services, industries, locations, comparisons and blog guides, all internally linked.",
+      "A strict Content Security Policy, sitemap, robots file and an llms.txt file so AI assistants can read and cite the site.",
       "Served through Cloudflare on a custom .com.np domain.",
     ],
     stack: ["HTML", "CSS", "JavaScript", "Cloudflare"],
@@ -152,27 +113,6 @@ export const projects: Project[] = [
     url: "https://www.ujjwalrupakheti.com.np",
     preview: preview("ujjwal-rupakheti"),
     relatedServices: ["technical-seo", "ai-search-optimization", "web-development"],
-  },
-  {
-    slug: "ektukra-quotes-nepal",
-    title: "Ektukra Quotes Nepal",
-    client: "Ektukra",
-    year: "2026",
-    kind: "Content platform",
-    summary:
-      "A Nepali quotes platform with topics, writers, collections, quote of the day, search, saved quotes, submissions and an admin panel.",
-    challenge:
-      "Quotes content needs hundreds of well-organised pages that load fast and rank, plus a simple way for writers and editors to add more.",
-    approach: [
-      "Built the site in Next.js on MySQL with pages for topics, tags, writers, collections, quote of the day and random quotes.",
-      "Added accounts, saved quotes, user submissions and a newsletter, with a separate admin panel and secure login.",
-      "Generated a sitemap, robots file and RSS feed, and Nepali date support.",
-    ],
-    stack: ["Next.js", "React", "MySQL", "GSAP"],
-    highlights: ["Topics, writers + collections", "User submissions", "Sitemap + RSS"],
-    status: "built",
-    preview: preview("ektukra-quotes-nepal"),
-    relatedServices: ["nextjs-development", "technical-seo"],
   },
   {
     slug: "green-peace-lincoln-college",
@@ -224,5 +164,7 @@ export const projects: Project[] = [
   },
 ];
 
-export const featuredProjects = projects.filter((p) => p.preview);
+/** Projects Rijan built himself (partner sites left out of counts and claims). */
+export const ownProjects = projects.filter((p) => !p.partner);
+export const featuredProjects = ownProjects.filter((p) => p.preview);
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

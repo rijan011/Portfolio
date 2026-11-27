@@ -165,7 +165,7 @@ export const landings: Landing[] = [
           caption: "Seven checks for the best web developer in Nepal, with Rijan's proof",
           head: ["Check", "What to ask for", "My proof"],
           rows: [
-            ["Real projects", "Links to live sites they built", "8 projects on the Work page, each recorded as it loads and scrolls"],
+            ["Real projects", "Links to live sites they built", "4 projects I built on the Work page, each recorded as it loads and scrolls"],
             ["Mobile speed", "A Google PageSpeed (Lighthouse) score on mobile", "This site scores 91 to 96 on mobile, and 100 for SEO and accessibility"],
             ["Clear price", "A fixed price in NPR before work starts", "Public packages from NPR 15,500, paid once"],
             ["Ownership", "Code, domain and hosting in your name", "Everything is set up in your name from day one"],
@@ -187,11 +187,11 @@ export const landings: Landing[] = [
       {
         heading: "What have I built for businesses in Nepal?",
         answer:
-          "I have built websites and web apps for eight clients and projects across Nepal. They include a hotel in Chandrapur, a yoga teacher, a college and a Nepali poetry platform. Three are live online today. Each one has a recorded walkthrough on my Work page, so you can see it working.",
+          "I have built websites and web apps for four clients and projects across Nepal: a hotel in Chandrapur, the same hotel's POS system, a yoga teacher and a college. Two are live online today. Each one has a recorded walkthrough on my Work page, so you can see it working.",
         bullets: [
           "Hotel Pashupati: a 12-page hotel website with booking requests and local SEO",
-          "Unspoken Poetry: a WordPress site rebuilt in Next.js, with 46 poets and 62 poems moved over",
-          "Ektukra Quotes Nepal: a quotes platform with writers, topics and user submissions",
+          "Subina Aacharya Yoga: a membership site with a breathing visualiser and pose guide",
+          "Green Peace Lincoln College: a college redesign with an interactive 3D building",
           "Hotel Pashupati POS: orders, kitchen tickets, billing and reports for the hotel's staff",
         ],
         body: [],

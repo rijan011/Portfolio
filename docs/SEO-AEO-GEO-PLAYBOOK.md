@@ -106,7 +106,7 @@ Reply to every review within a few days, using the client's service and area nat
 - DesignRush (web development companies, Nepal)
 - TechBehemoths (web development companies, Nepal)
 
-Use the exact bio and NAP, link to `/best-web-developer-nepal` or the home page, add the 8 projects from `/work`, and ask 3-5 clients to leave reviews on Clutch and GoodFirms (the rankings there are review-driven).
+Use the exact bio and NAP, link to `/best-web-developer-nepal` or the home page, add the 4 projects from `/work` (not the partner site), and ask 3-5 clients to leave reviews on Clutch and GoodFirms (the rankings there are review-driven).
 
 
 - Nepali business directories and IT company listings (check each one is still active and indexed before submitting; use the exact NAP).

@@ -38,25 +38,3 @@ npx prisma generate && npx prisma db push && npx tsx prisma/seed.ts
 NEXTAUTH_SECRET=demo NEXTAUTH_URL=http://localhost:3104 npx next dev -p 3104
 node record.mjs hotel-pashupati-pos     # logs in with the seed's demo owner PIN
 ```
-
-## Recording the MySQL projects
-
-Unspoken Poetry, Storyteller Nepal and Ektukra Quotes Nepal need MySQL. Use XAMPP's MySQL,
-or a private MariaDB on another port so XAMPP's data is never touched, and pass the connection
-on the command line (it wins over each project's `.env`):
-
-```bash
-DB="DB_HOST=127.0.0.1 DB_PORT=3307 DB_USER=root DB_PASSWORD="
-# Unspoken: API on 5050, site on 3101
-(cd "Unspoken Ektukra/backend" && env $DB DB_NAME=unspoken_live npm run db:setup && env $DB DB_NAME=unspoken_live PORT=5050 EKLO_ENABLED=false YOUTUBE_SYNC_ENABLED=false node src/server.js)
-(cd "Unspoken Ektukra/frontend" && API_URL=http://localhost:5050 npx next dev -p 3101)
-# Storyteller: API on 4000, site on 3102 (create database storyteller_nepal first, then db:migrate + db:seed)
-(cd "Storyteller Nepal/frontend" && NEXT_PUBLIC_API_URL=http://localhost:4000/api npx next dev -p 3102)
-# Ektukra Quotes: site on 3103
-(cd "Ektukra Quotes Nepal" && env $DB DB_NAME=quotes_nepal npm run db:setup && env $DB DB_NAME=quotes_nepal npx next dev -p 3103)
-
-node record.mjs unspoken-poetry storyteller-nepal ektukra-quotes-nepal
-```
-
-Known issue: Storyteller's `db:seed` inserts explicit NULLs into NOT NULL columns that have
-defaults (`workflow_status`, `event_type`, ...), so a fresh database fails to seed.
