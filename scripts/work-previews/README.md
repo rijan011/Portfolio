@@ -38,3 +38,16 @@ npx prisma generate && npx prisma db push && npx tsx prisma/seed.ts
 NEXTAUTH_SECRET=demo NEXTAUTH_URL=http://localhost:3104 npx next dev -p 3104
 node record.mjs hotel-pashupati-pos     # logs in with the seed's demo owner PIN
 ```
+
+## Recording the Real Estate portal (app tour)
+
+The "REAL" folder (React + Express + SQLite). Run a copy with a fresh database: the server
+seeds its own sample listings, and the tour signs up a demo agent each run.
+
+```bash
+rsync -a --exclude node_modules --exclude '*.db' --exclude .git --exclude .env "../../../REAL/" /path/to/real-demo/
+cd /path/to/real-demo && npm install && (cd client && npm install)
+(cd client && REACT_APP_API_URL=http://localhost:5099 CI=false npx react-scripts build)
+PORT=5099 JWT_SECRET=demo node server/index.js
+node record.mjs real-estate-portal
+```

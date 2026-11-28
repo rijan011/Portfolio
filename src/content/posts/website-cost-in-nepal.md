@@ -57,6 +57,8 @@ A clear brief gets you an accurate quote and makes different offers easy to comp
 
 Ask each developer what the price includes, who owns the code, and what happens after launch. A fair developer explains all of this in writing before you pay a deposit.
 
+To get a quick number before you talk to anyone, try my free [website cost calculator](/tools/website-cost-calculator). It asks four questions and shows a fixed package price next to the typical 2026 range in Nepal. If you plan an online store, the [e-commerce website page](/services/ecommerce-development) lists what a Nepali store needs, from eSewa and Khalti to cash on delivery.
+
 ## Frequently asked questions
 
 ### Why do website prices in Nepal vary so much?

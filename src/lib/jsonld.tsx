@@ -98,7 +98,7 @@ export const businessSchema = (): Thing => ({
     availableLanguage: ["English", "Nepali"],
     areaServed: "NP",
   },
-  knowsAbout: ["Website design", "Web development", "SEO", "Answer Engine Optimization", "Generative Engine Optimization"],
+  knowsAbout: ["Website design", "Web development", "E-commerce development", "eSewa and Khalti payment integration", "SEO", "Answer Engine Optimization", "Generative Engine Optimization"],
   founder: { "@id": ids.person },
   sameAs,
 });

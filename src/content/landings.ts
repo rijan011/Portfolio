@@ -139,7 +139,7 @@ export const landings: Landing[] = [
     h1: "Best web developer in Nepal: how to choose, and why clients pick Rijan",
     metaTitle: "Best Web Developer in Nepal (2026) | How to Choose + Proof",
     metaDescription:
-      "Looking for the best web developer in Nepal? 7 checks to compare anyone, plus 8 real projects, public prices from NPR 15,500 and 95+ mobile speed scores.",
+      "Looking for the best web developer in Nepal? 7 checks to compare anyone, plus 5 real projects, public prices from NPR 15,500 and 95+ mobile speed scores.",
     primaryKeyword: "best web developer in Nepal",
     checked: "2026-11-26",
     packagesFrom: "web-development",
@@ -165,7 +165,7 @@ export const landings: Landing[] = [
           caption: "Seven checks for the best web developer in Nepal, with Rijan's proof",
           head: ["Check", "What to ask for", "My proof"],
           rows: [
-            ["Real projects", "Links to live sites they built", "4 projects I built on the Work page, each recorded as it loads and scrolls"],
+            ["Real projects", "Links to live sites they built", "5 projects I built on the Work page, each recorded as it loads and scrolls"],
             ["Mobile speed", "A Google PageSpeed (Lighthouse) score on mobile", "This site scores 91 to 96 on mobile, and 100 for SEO and accessibility"],
             ["Clear price", "A fixed price in NPR before work starts", "Public packages from NPR 15,500, paid once"],
             ["Ownership", "Code, domain and hosting in your name", "Everything is set up in your name from day one"],

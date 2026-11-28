@@ -5,17 +5,37 @@ import { landings } from "@/content/landings";
 import { projects } from "@/content/projects";
 import { posts } from "@/content/posts";
 
-// Bump when content changes meaningfully.
-const UPDATED = "2026-11-26";
+// lastmod must be the date a page's content really changed, or Google learns to ignore it.
+// Default: the site launch. Add a path here whenever its content changes.
+const LAUNCHED = "2026-11-26";
+const CHANGED: Record<string, string> = {
+  "": "2026-11-28",
+  "/best-web-developer-nepal": "2026-11-28",
+  "/services": "2026-11-28",
+  "/services/nextjs-development": "2026-11-28",
+  "/services/web-development": "2026-11-28",
+  "/services/ecommerce-development": "2026-11-28",
+  "/services/technical-seo": "2026-11-28",
+  "/services/local-seo": "2026-11-28",
+  "/services/ai-search-optimization": "2026-11-28",
+  "/pricing": "2026-11-28",
+  "/tools/website-cost-calculator": "2026-11-28",
+  "/work": "2026-11-28",
+  "/work/real-estate-portal": "2026-11-28",
+  "/work/hotel-pashupati-pos": "2026-11-28",
+  "/blog": "2026-11-28",
+  "/work/ujjwal-rupakheti": "2026-11-27",
+};
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const u = (path: string, priority: number, lastModified = UPDATED) => ({ url: `${site.url}${path}`, lastModified, priority });
+  const u = (path: string, priority: number, lastModified = CHANGED[path] ?? LAUNCHED) => ({ url: `${site.url}${path}`, lastModified, priority });
   return [
     u("", 1),
     ...landings.filter((l) => l.group === "main").map((l) => u(l.path, 0.9)),
     u("/services", 0.8),
     ...services.map((s) => u(`/services/${s.slug}`, 0.8)),
     u("/pricing", 0.8),
+    u("/tools/website-cost-calculator", 0.7),
     u("/web-developer", 0.8),
     ...landings.filter((l) => l.group === "locations").map((l) => u(l.path, 0.8)),
     ...landings.filter((l) => l.group === "industries" || l.group === "hire").map((l) => u(l.path, 0.7)),

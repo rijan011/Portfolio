@@ -162,6 +162,32 @@ export const projects: Project[] = [
     },
     relatedServices: ["nextjs-development", "web-development"],
   },
+  {
+    slug: "real-estate-portal",
+    title: "Real Estate Buyer Portal",
+    client: "Own project",
+    year: "2026",
+    kind: "Full-stack property portal",
+    summary:
+      "A property portal where buyers browse and save listings, and agents manage those listings from their own admin panel. React on the front, an Express API and SQLite behind it.",
+    challenge:
+      "Buyers need one place to look through homes, search them and keep a shortlist, while agents need to add, edit and take down listings themselves, without anyone touching the database by hand.",
+    approach: [
+      "Built the buyer side in React with React Router and Tailwind CSS: listing cards, search by title, place or description, a saved-favourites tab and dark mode.",
+      "Wrote a REST API in Express on SQLite, with accounts secured by bcrypt-hashed passwords and JWT sign-in, and every request checked with Zod.",
+      "Gave agents a role at sign-up and an admin panel to add, edit, publish or hide and bulk-delete listings, with the API refusing those actions for buyers.",
+    ],
+    stack: ["React", "Express", "SQLite", "JWT", "Zod", "Tailwind CSS"],
+    highlights: ["Buyer and agent roles", "Saved favourites per account", "Agent admin panel", "JWT + bcrypt auth"],
+    status: "built",
+    // Recorded on a demo copy (fresh database with the project's sample listings).
+    preview: {
+      desktop: "/videos/work/real-estate-portal-desktop.mp4",
+      poster: "/images/work/real-estate-portal/cover.jpg",
+      label: "Real Estate Buyer Portal · demo data",
+    },
+    relatedServices: ["web-development"],
+  },
 ];
 
 /** Projects Rijan built himself (partner sites left out of counts and claims). */

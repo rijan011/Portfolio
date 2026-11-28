@@ -39,6 +39,7 @@ const PROJECTS = [
   { slug: "green-peace-lincoln-college", dir: process.env.GPLC_DIST ?? "Green Peace Lincon College/dist" },
   // App with a login: a scripted tour instead of a scroll. Point it at a DEMO copy (see README).
   { slug: "hotel-pashupati-pos", url: process.env.POS_DEMO_URL ?? "http://localhost:3104/login", tour: "tours/hotel-pashupati-pos.mjs", devices: ["desktop"] },
+  { slug: "real-estate-portal", url: process.env.REAL_DEMO_URL ?? "http://localhost:5099/register", tour: "tours/real-estate-portal.mjs", devices: ["desktop"] },
 ];
 
 const FPS = 30;

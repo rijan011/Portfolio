@@ -34,6 +34,10 @@ export default function Home() {
   return (
     <PageTransition>
       <div className="relative">
+        {/* The page's only <h1>, shared by both heroes (each hero's wordmark is decorative). */}
+        <h1 id="home-h" className="sr-only">
+          {site.homeH1}
+        </h1>
         {/* One of these shows: <Hero> from tablet width up, <MobileHero> on phones. */}
         <Hero />
         <MobileHero />

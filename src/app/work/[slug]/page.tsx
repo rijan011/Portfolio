@@ -94,7 +94,7 @@ export default async function CaseStudy({ params }: Props) {
           <p className="mx-auto mt-4 max-w-7xl text-sm text-fg-faint">
             {p.preview.mobile
               ? `Real recordings of the ${p.url ? "live" : "built"} site on a laptop and a phone, from the loading screen to the footer.`
-              : "A real walkthrough of the app, recorded on a demo copy with made-up orders (no real guest data)."}
+              : "A real walkthrough of the app, recorded on a demo copy with made-up data (no real customer data)."}
           </p>
         </section>
       )}

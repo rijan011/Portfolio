@@ -10,6 +10,8 @@ export const site = {
   // the website, Google Business Profile, GitHub, LinkedIn, YouTube, directories.
   role: "Full-Stack Web Developer & AEO/GEO Strategist",
   headline: "Full-Stack Web Developer & AEO/GEO Strategist based in Nepal",
+  /** The homepage <h1>: leads with the search term ("web developer in Nepal"), then the entity role. */
+  homeH1: "Rijan Bhattarai: Web Developer in Nepal and AEO/GEO Strategist",
   /** One-line bio, copied word for word onto every profile so AI engines see one consistent entity. */
   bio: "Rijan Bhattarai is a full-stack web developer and AEO/GEO strategist based in Kathmandu, Nepal. He has built websites for 4 years, works as a Senior Developer at Ektukra and studies at MIT College. He builds fast, affordable websites and gets Nepali businesses found on Google, Google Maps, ChatGPT and AI Overviews.",
   promise: "I build websites that rank.",

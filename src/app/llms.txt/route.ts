@@ -25,6 +25,7 @@ export function GET() {
     ...landings.filter((l) => l.group === "main").map((l) => `- [${l.navLabel}](${site.url}${l.path}): ${l.metaDescription}`),
     `- [About ${site.name}](${site.url}/about-rijan-bhattarai)`,
     `- [Pricing](${site.url}/pricing): packages in NPR and USD`,
+    `- [Website cost calculator](${site.url}/tools/website-cost-calculator): free NPR estimate based on the published packages`,
     `- [Contact](${site.url}/contact)`,
     "",
     "## Services",

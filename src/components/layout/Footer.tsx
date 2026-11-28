@@ -95,6 +95,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/tools/website-cost-calculator" className={linkCls}>
+                  Website cost calculator
+                </Link>
+              </li>
+              <li>
                 <Link href="/cheap-website-builder-nepal" className={linkCls}>
                   Affordable websites
                 </Link>

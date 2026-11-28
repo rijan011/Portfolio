@@ -52,7 +52,8 @@ function DataTable({ t }: { t: Table }) {
   );
 }
 
-function Block({ s }: { s: Section }) {
+/** One answer-first content section (also used on service pages). */
+export function Block({ s }: { s: Section }) {
   return (
     <section className="px-4 py-16 sm:px-8">
       <div className="mx-auto grid max-w-7xl gap-8 border-t border-line pt-12 lg:grid-cols-[1fr_1.6fr]">

@@ -6,7 +6,8 @@ import { posts } from "@/content/posts";
 
 // Old off-topic pages from the previous site: 410 Gone drops them from the index
 // faster than a 404 and keeps the site's topical focus on SEO and development.
-const GONE = new Set(["/amazon.html", "/black.html"]);
+// Old personal PDFs (a trek guide and stories), unrelated to web work.
+const GONE = new Set(["/amazon.html", "/black.html", "/god.pdf", "/mount.pdf", "/room.pdf"]);
 
 // Valid slugs for dynamic sections. Unknown slugs get a real 404 status
 // (otherwise streaming renders the not-found page with a 200, a "soft 404").
@@ -32,5 +33,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/amazon.html", "/black.html", "/services/:slug", "/work/:slug", "/blog/:slug", "/industries/:slug", "/hire/:slug", "/web-developer/:city"],
+  matcher: ["/amazon.html", "/black.html", "/god.pdf", "/mount.pdf", "/room.pdf", "/services/:slug", "/work/:slug", "/blog/:slug", "/industries/:slug", "/hire/:slug", "/web-developer/:city"],
 };

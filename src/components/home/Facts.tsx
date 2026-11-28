@@ -3,10 +3,11 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { site } from "@/content/site";
 
 /**
  * "Key facts": cards lie slightly tilted and stand up as they scroll into view.
- * Figures are the ones published on the previous rijanbhattarai.com.np.
+ * Year figures come from site.experience (confirmed by Rijan), so every page says the same.
  */
 export function Facts() {
   const root = useRef<HTMLElement>(null);
@@ -42,7 +43,7 @@ export function Facts() {
         <h2 id="facts-h" className="text-h1 font-light tracking-[-0.03em]">
           Key facts
         </h2>
-        <p className="max-w-xs text-fg-dim">A snapshot of five years of building for the web.</p>
+        <p className="max-w-xs text-fg-dim">{`A snapshot of ${site.experience.yearsBuilding} years of building for the web.`}</p>
       </div>
 
       <ul className="mx-auto mt-14 grid max-w-7xl gap-4 [perspective:1400px] md:grid-cols-3">
@@ -60,7 +61,7 @@ export function Facts() {
           <div className="relative flex items-end justify-between gap-4">
             <p className="max-w-[12rem] text-sm text-ivory/85">Years building websites and web apps.</p>
             <p className={stat}>
-              5<sup className="text-2xl text-terra">+</sup>
+              {site.experience.yearsBuilding}
             </p>
           </div>
         </li>
@@ -88,17 +89,17 @@ export function Facts() {
         <li data-card className="group relative flex min-h-[24rem] flex-col justify-between overflow-hidden rounded-lg p-7 text-ivory">
           <Image
             src="/images/facts/open-source.png"
-            alt="Full-stack code editor and open source repositories on GitHub"
+            alt="Full-stack code editor with a web project open"
             fill
             sizes="(min-width: 768px) 33vw, 100vw"
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-night/85 via-night/35 to-night/10" />
-          <p className="relative text-sm text-ivory/80">Open source</p>
+          <p className="relative text-sm text-ivory/80">At companies</p>
           <div className="relative flex items-end justify-between gap-4">
-            <p className="max-w-[12rem] text-sm text-ivory/85">Repositories on GitHub.</p>
+            <p className="max-w-[12rem] text-sm text-ivory/85">{`Years as a developer at ${site.experience.roles.map((r) => r.company).join(", ")}.`}</p>
             <p className={stat}>
-              50<sup className="text-2xl text-terra">+</sup>
+              {site.experience.yearsProfessional}
             </p>
           </div>
         </li>

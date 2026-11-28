@@ -5,7 +5,6 @@ import { useLenis } from "lenis/react";
 import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { site } from "@/content/site";
 import { introConfig as C } from "./introConfig";
 import { GrowTitle, Letters, isDesktop, settle } from "./Hero";
 import { isSlowConnection } from "@/lib/network";
@@ -220,7 +219,7 @@ export function MobileHero() {
   return (
       <section
         ref={root}
-        aria-labelledby="mhero-h"
+        aria-labelledby="home-h"
         className="relative min-h-svh md:hidden overflow-hidden bg-[var(--intro-bg)] pt-[calc(env(safe-area-inset-top)+24px)] pb-[calc(env(safe-area-inset-bottom)+96px)] text-[var(--intro-fg)]"
         style={
           {
@@ -232,10 +231,6 @@ export function MobileHero() {
           } as React.CSSProperties
         }
       >
-        <h1 id="mhero-h" className="sr-only">
-          {C.label}, {site.headline}
-        </h1>
-
         {/* RIJAN, top left (beside the Menu button) */}
         <div style={{ paddingInline: EDGE }}>
           <span ref={w1} aria-hidden="true" data-intro className={`inline-block ${word}`}>

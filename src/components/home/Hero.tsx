@@ -5,7 +5,6 @@ import { useLenis } from "lenis/react";
 import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { site } from "@/content/site";
 import { introConfig as C } from "./introConfig";
 import { isSlowConnection } from "@/lib/network";
 import { createAutoplayVideo, endingShadeStyle, pickVideo, playEnding } from "./heroVideo";
@@ -246,6 +245,7 @@ export function Hero() {
   return (
     <section
       ref={root}
+      aria-labelledby="home-h"
       className="relative z-0 hidden md:block"
       style={
         {
@@ -289,10 +289,8 @@ export function Hero() {
 
         {/* Wordmark + tagline */}
         <div className="absolute inset-0">
-          <h1 className="absolute inset-0">
-            <span className="sr-only">
-              {C.label}, {site.headline}
-            </span>
+          {/* The page's single <h1> lives in app/page.tsx; this wordmark is decoration. */}
+          <div aria-hidden="true" className="absolute inset-0">
             <span
               ref={w1}
               aria-hidden="true"
@@ -309,7 +307,7 @@ export function Hero() {
             >
               <Letters word={C.words[1]} />
             </span>
-          </h1>
+          </div>
 
           {/* Tagline + CTA: tablets -> above BHATTARAI; large screens -> beside it */}
           <div

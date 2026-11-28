@@ -9,6 +9,7 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { PricingTiers } from "@/components/ui/PricingTiers";
 import { Faq } from "@/components/ui/Faq";
 import { CtaBlock } from "@/components/ui/CtaBlock";
+import { Block } from "@/components/LandingTemplate";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -94,6 +95,10 @@ export default async function ServicePage({ params }: Props) {
           </ol>
         </div>
       </section>
+
+      {s.sections?.map((sec) => (
+        <Block key={sec.heading} s={sec} />
+      ))}
 
       {s.tiers.length > 0 && (
         <section id="packages" aria-labelledby="pkg-h" className="scroll-mt-28 px-4 py-16 sm:px-8">

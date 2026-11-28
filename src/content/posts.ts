@@ -16,7 +16,19 @@ export type Post = {
 
 // Bodies live in src/content/posts/<slug>.md and were QA-checked
 // with the best-seo skill script (sentence length, grade level, banned words).
+// The eSewa/Khalti guide is for developers: grade 7.8 accepted (ceiling 8) for API terms.
 export const posts: Post[] = [
+  {
+    slug: "esewa-khalti-integration-nextjs",
+    title: "eSewa and Khalti integration in Next.js (2026): start, pay, verify",
+    metaTitle: "eSewa & Khalti Integration in Next.js (2026 Guide)",
+    description:
+      "Add eSewa ePay v2 and Khalti ePayment to a Next.js App Router site: signed forms, paisa amounts, status and lookup checks, test logins and common mistakes.",
+    primaryKeyword: "eSewa Khalti integration Next.js",
+    published: "2026-11-28",
+    readingMinutes: 9,
+    related: ["ecommerce-development", "nextjs-development"],
+  },
   {
     slug: "ai-search-nepal-2026",
     title: "AI search in Nepal (2026): how businesses get named by ChatGPT and AI Overviews",
@@ -47,6 +59,7 @@ export const posts: Post[] = [
       "What a website costs in Nepal in 2026, from NPR 15,000 brochure sites to NPR 2,00,000+ online stores, plus yearly costs and how to get an accurate quote.",
     primaryKeyword: "website cost in Nepal",
     published: "2026-11-21",
+    updated: "2026-11-28",
     readingMinutes: 5,
     related: ["web-development", "nextjs-development"],
   },

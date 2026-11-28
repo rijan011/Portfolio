@@ -67,6 +67,12 @@ export default function PricingPage() {
           >
             Compare with Wix, Hostinger &amp; agencies
           </Link>
+          <Link
+            href="/tools/website-cost-calculator"
+            className="rounded-full border border-line px-4 py-2 text-sm text-fg-dim transition-colors hover:border-fg/40 hover:text-fg"
+          >
+            Website cost calculator
+          </Link>
         </nav>
       </PageHeader>
 
