@@ -25,6 +25,8 @@ const legacy: Record<string, string> = {
   "/work/unspoken-poetry": "/work",
   "/work/storyteller-nepal": "/work",
   "/work/ektukra-quotes-nepal": "/work",
+  // College project renamed (2026-12-03).
+  "/work/green-peace-lincoln-college": "/work/apple-ball-college",
 };
 
 const nextConfig: NextConfig = {

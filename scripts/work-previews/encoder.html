@@ -3,7 +3,9 @@
 <title>encoder</title>
 <script type="importmap">{ "imports": { "mediabunny": "./node_modules/mediabunny/dist/bundles/mediabunny.mjs" } }</script>
 <script type="module">
-  import { BufferTarget, CanvasSource, Mp4OutputFormat, Output, QUALITY_MEDIUM, getFirstEncodableVideoCodec } from "mediabunny";
+  import { BufferTarget, CanvasSource, Mp4OutputFormat, Output, QUALITY_LOW, QUALITY_MEDIUM, getFirstEncodableVideoCodec } from "mediabunny";
+  // ?q=low for long, busy pages whose medium-quality file would be too heavy for mobile data.
+  const bitrate = new URLSearchParams(location.search).get("q") === "low" ? QUALITY_LOW : QUALITY_MEDIUM;
   let canvas, ctx, output, source, codec;
   window.enc = {
     async start(width, height, fps) {
@@ -12,7 +14,7 @@
       codec = await getFirstEncodableVideoCodec(["avc", "vp9", "av1"], { width, height });
       if (!codec) throw new Error("no encodable codec");
       output = new Output({ format: new Mp4OutputFormat({ fastStart: "in-memory" }), target: new BufferTarget() });
-      source = new CanvasSource(canvas, { codec, bitrate: QUALITY_MEDIUM, keyFrameInterval: 2 });
+      source = new CanvasSource(canvas, { codec, bitrate, keyFrameInterval: 2 });
       output.addVideoTrack(source, { frameRate: fps });
       await output.start();
       return codec;

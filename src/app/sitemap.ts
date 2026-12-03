@@ -10,7 +10,7 @@ import { posts } from "@/content/posts";
 const LAUNCHED = "2026-11-26";
 const CHANGED: Record<string, string> = {
   "": "2026-11-28",
-  "/best-web-developer-nepal": "2026-11-28",
+  "/best-web-developer-nepal": "2026-12-03",
   "/services": "2026-11-28",
   "/services/nextjs-development": "2026-11-28",
   "/services/web-development": "2026-11-28",
@@ -20,11 +20,14 @@ const CHANGED: Record<string, string> = {
   "/services/ai-search-optimization": "2026-11-28",
   "/pricing": "2026-11-28",
   "/tools/website-cost-calculator": "2026-11-28",
-  "/work": "2026-11-28",
+  "/work": "2026-12-03",
   "/work/real-estate-portal": "2026-11-28",
   "/work/hotel-pashupati-pos": "2026-11-28",
   "/blog": "2026-11-28",
   "/work/ujjwal-rupakheti": "2026-11-27",
+  "/work/apple-ball-college": "2026-12-03",
+  "/work/thuprai-replica": "2026-12-03",
+  "/work/restaurant-cms": "2026-12-03",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -21,8 +21,10 @@ Output: `public/videos/work/<slug>-desktop.mp4`, `<slug>-mobile.mp4` and posters
 2. Run `node record.mjs <slug>`.
 3. Add it to `src/content/projects.ts` with `preview: preview("<slug>")`.
 
-Green Peace Lincoln College is not online; record it from a fresh build:
-`GPLC_DIST=/path/to/build/dist node record.mjs green-peace-lincoln-college`.
+Apple Ball College (source folder "Green Peace Lincon College") is not online; record it from a
+fresh build into a scratch folder: `npx vite build --outDir /tmp/abc-dist --emptyOutDir`, then
+`ABC_DIST=/tmp/abc-dist node record.mjs apple-ball-college`. Its long 3D page is encoded with
+`quality: "low"` so the files stay around 3 to 4 MB.
 
 ## Recording the POS (app tour)
 
@@ -51,3 +53,16 @@ cd /path/to/real-demo && npm install && (cd client && npm install)
 PORT=5099 JWT_SECRET=demo node server/index.js
 node record.mjs real-estate-portal
 ```
+
+## Recording the Thuprai replica (app tour)
+
+The "Thurai" folder (React + Express). Its server writes orders to `server/data/orders.json`, so
+record a copy, never the original folder:
+
+1. `rsync -a --exclude node_modules --exclude dist "Thurai/" /tmp/thuprai-demo/`, then `npm ci` there.
+2. `npx vite build`, then start `PORT=5050 node server/server.js` and `npx vite preview --port 5055`
+   (the preview proxies `/api` to port 5050).
+3. `node record.mjs thuprai-replica` (or set `THUPRAI_DEMO_URL`).
+
+The tour switches to English, opens the e-book reader, searches, checks out with eSewa (simulated),
+plays an audiobook and ends on the publisher admin. It calls `poster()` on the home screen.

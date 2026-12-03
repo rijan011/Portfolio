@@ -70,7 +70,7 @@ export default async function CaseStudy({ params }: Props) {
           {p.url ? (
             <ButtonLink href={p.url}>Visit live site</ButtonLink>
           ) : (
-            <span className="chip">Built, not public yet</span>
+            <span className="chip">{p.practice ? "Practice build" : "Built, not public yet"}</span>
           )}
         </div>
       </PageHeader>

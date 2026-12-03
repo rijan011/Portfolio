@@ -36,10 +36,12 @@ const PROJECTS = [
   { slug: "hotel-pashupati", url: "https://hotelpashupati.com.np/" },
   { slug: "subina-aacharya", url: "https://subinaacharya.com.np/" },
   { slug: "ujjwal-rupakheti", url: "https://www.ujjwalrupakheti.com.np/" },
-  { slug: "green-peace-lincoln-college", dir: process.env.GPLC_DIST ?? "Green Peace Lincon College/dist" },
+  // Renamed from Green Peace Lincoln College (2026-12-03); the source folder keeps its old name.
+  { slug: "apple-ball-college", dir: process.env.ABC_DIST ?? "Green Peace Lincon College/dist", quality: "low" },
   // App with a login: a scripted tour instead of a scroll. Point it at a DEMO copy (see README).
   { slug: "hotel-pashupati-pos", url: process.env.POS_DEMO_URL ?? "http://localhost:3104/login", tour: "tours/hotel-pashupati-pos.mjs", devices: ["desktop"] },
   { slug: "real-estate-portal", url: process.env.REAL_DEMO_URL ?? "http://localhost:5099/register", tour: "tours/real-estate-portal.mjs", devices: ["desktop"] },
+  { slug: "thuprai-replica", url: process.env.THUPRAI_DEMO_URL ?? "http://localhost:5055/", tour: "tours/thuprai-replica.mjs", devices: ["desktop"] },
 ];
 
 const FPS = 30;
@@ -104,11 +106,17 @@ async function record(browser, url, kind, posterPath, project = {}) {
   await page.waitForLoadState("load", { timeout: 60_000 }).catch(() => {});
   const elapsed = () => (Date.now() - started) / 1000;
   if (project.tour) {
-    // Scripted walkthrough (apps behind a login). The poster is taken at the end.
+    // Scripted walkthrough (apps behind a login). The poster is taken at the end,
+    // unless the tour calls poster() at a better moment (e.g. on the home screen).
     const { default: tour } = await import(path.join(here, project.tour));
     await page.waitForTimeout(800);
-    await tour(page, { desktop: kind === "desktop" });
-    await page.screenshot({ path: posterPath, type: "jpeg", quality: 82 });
+    let posterTaken = false;
+    const poster = async () => {
+      await page.screenshot({ path: posterPath, type: "jpeg", quality: 82 });
+      posterTaken = true;
+    };
+    await tour(page, { desktop: kind === "desktop", poster });
+    if (!posterTaken) await page.screenshot({ path: posterPath, type: "jpeg", quality: 82 });
     const endAt = elapsed() + END_HOLD;
     while (elapsed() < endAt) await page.waitForTimeout(50);
     await cdp.send("Page.stopScreencast");
@@ -190,7 +198,7 @@ try {
         fs.mkdirSync(posterDir, { recursive: true });
         const rec = await record(browser, url, kind, path.join(posterDir, kind === "desktop" ? "cover.jpg" : "cover-mobile.jpg"), project);
         const encPage = await browser.newPage();
-        await encPage.goto(origin(encServer) + "/encoder.html");
+        await encPage.goto(origin(encServer) + "/encoder.html" + (project.quality === "low" ? "?q=low" : ""));
         await encPage.waitForFunction(() => window.encReady === true);
         const out = path.join(site, "public/videos/work", `${project.slug}-${kind}.mp4`);
         const r = await encode(encPage, rec.frames, kind, out);

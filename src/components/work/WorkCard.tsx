@@ -43,7 +43,7 @@ export function WorkCard({ p, headingLevel = "h3", priority = false }: { p: Proj
               Visit live site ↗<span className="sr-only"> (opens in a new tab)</span>
             </a>
           ) : (
-            <span className="text-fg-faint">Not public yet</span>
+            <span className="text-fg-faint">{p.practice ? "Practice build" : "Not public yet"}</span>
           )}
         </span>
       </div>

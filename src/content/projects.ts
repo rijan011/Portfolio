@@ -34,6 +34,8 @@ export type Project = {
   relatedServices: string[];
   /** A project partner's own site, shown on the Work page but not built by Rijan. */
   partner?: boolean;
+  /** A practice build (e.g. a replica of an existing site): on the Work page, not featured on the homepage. */
+  practice?: boolean;
 };
 
 const preview = (slug: string): Preview => ({
@@ -115,13 +117,14 @@ export const projects: Project[] = [
     relatedServices: ["technical-seo", "ai-search-optimization", "web-development"],
   },
   {
-    slug: "green-peace-lincoln-college",
-    title: "Green Peace Lincoln College",
-    client: "Green Peace Lincoln College (redesign)",
+    // Renamed from "Green Peace Lincoln College" on 2026-12-03 (old URL redirects).
+    slug: "apple-ball-college",
+    title: "Apple Ball College",
+    client: "Apple Ball College",
     year: "2026",
-    kind: "College website redesign",
+    kind: "College website",
     summary:
-      "A redesign of a Kathmandu college website with an interactive 3D campus building, programme showcase, scholarship calculator and admin portal.",
+      "A college website with an interactive 3D campus building, programme showcase, scholarship calculator, admissions form and admin portal.",
     challenge:
       "The college wanted a site that feels modern and trustworthy to students and parents, explains programmes clearly and lets staff publish news without a developer.",
     approach: [
@@ -132,7 +135,7 @@ export const projects: Project[] = [
     stack: ["React", "Vite", "Three.js", "GSAP", "TypeScript", "Prisma"],
     highlights: ["Interactive 3D building", "Scholarship calculator", "Admin portal + API"],
     status: "built",
-    preview: preview("green-peace-lincoln-college"),
+    preview: preview("apple-ball-college"),
     relatedServices: ["web-development", "nextjs-development"],
   },
   {
@@ -188,9 +191,57 @@ export const projects: Project[] = [
     },
     relatedServices: ["web-development"],
   },
+  {
+    slug: "thuprai-replica",
+    title: "Thuprai Replica",
+    client: "Practice project, not affiliated with Thuprai",
+    year: "2026",
+    kind: "Online bookstore replica",
+    summary:
+      "A working replica of Nepal's Thuprai bookstore, built to practise a full online shop: bilingual catalogue, e-book reader, audiobook player, cart, checkout and a publisher admin.",
+    challenge:
+      "A real Nepali bookstore mixes physical books, e-books and audiobooks, two languages and local payment options. The aim was to rebuild that whole flow end to end, from browsing to a saved order.",
+    approach: [
+      "Built the shop in React with a Nepali and English switch, dark mode, a ⌘K search across books and authors, a catalogue with categories, and author and book pages.",
+      "Made an e-book sample reader with pages, font sizes and light, sepia and dark themes, and an audiobook player with 15-second skips and playback speed.",
+      "Added a cart drawer with a free-delivery bar and a coupon, and a checkout with delivery areas and eSewa, Khalti, Fonepay or cash on delivery (payments are simulated).",
+      "Wrote an Express API that serves books, authors, events and orders, saves new orders, and lets the publisher admin add books and see totals.",
+    ],
+    stack: ["React", "Vite", "Express", "Node.js"],
+    highlights: ["Nepali + English", "E-book reader + audiobook player", "Cart and checkout flow", "Publisher admin + API"],
+    status: "built",
+    practice: true,
+    // Recorded on a demo copy of the project (its server writes orders to disk).
+    preview: {
+      desktop: "/videos/work/thuprai-replica-desktop.mp4",
+      poster: "/images/work/thuprai-replica/cover.jpg",
+      label: "Thuprai replica · practice build",
+    },
+    relatedServices: ["ecommerce-development", "web-development"],
+  },
+  {
+    slug: "restaurant-cms",
+    title: "Restaurant Website CMS",
+    client: "Own project",
+    year: "2023",
+    kind: "Laravel website + admin",
+    summary:
+      "A restaurant website on Laravel where the owner edits the homepage hero and About section from a password-protected admin, instead of asking a developer.",
+    challenge:
+      "A restaurant's homepage goes out of date fast: new dishes, new photos, a new phone number. The owner needed to change those parts alone, safely, without touching code.",
+    approach: [
+      "Used Laravel 10 with Laravel UI for sign-in, and BootstrapMade's free Yummy restaurant template for the public pages.",
+      "Built admin screens to add, edit and remove the hero (title, text and image) and the About section (text, image and booking phone number), each with an active or inactive switch.",
+      "Validated every form, stored uploaded images under unique names, deleted replaced images, and kept removed entries as soft deletes so they can be recovered.",
+    ],
+    stack: ["Laravel", "PHP", "Blade", "Bootstrap", "PostgreSQL"],
+    highlights: ["Owner-editable homepage", "Image uploads", "Login-protected admin", "Soft deletes"],
+    status: "built",
+    relatedServices: ["web-development"],
+  },
 ];
 
 /** Projects Rijan built himself (partner sites left out of counts and claims). */
 export const ownProjects = projects.filter((p) => !p.partner);
-export const featuredProjects = ownProjects.filter((p) => p.preview);
+export const featuredProjects = ownProjects.filter((p) => p.preview && !p.practice);
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

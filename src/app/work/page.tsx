@@ -10,7 +10,7 @@ import { WorkCard } from "@/components/work/WorkCard";
 export const metadata: Metadata = buildMetadata({
   title: "Work & Case Studies",
   description:
-    "Websites and web apps by Rijan Bhattarai, recorded live: a hotel website and POS, a yoga membership site and a 3D college site.",
+    "Websites and web apps by Rijan Bhattarai, recorded live: a hotel website and POS, a yoga membership site, a 3D college site and a bookstore replica.",
   path: "/work",
 });
 
