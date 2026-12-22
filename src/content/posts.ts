@@ -19,6 +19,94 @@ export type Post = {
 // The eSewa/Khalti guide is for developers: grade 7.8 accepted (ceiling 8) for API terms.
 export const posts: Post[] = [
   {
+    slug: "how-to-choose-best-web-developer-nepal",
+    title: "Who is the best web developer in Nepal? A 10-point checklist to choose one",
+    metaTitle: "Best Web Developer in Nepal: How to Choose (2026 Checklist)",
+    description:
+      "Who is the best web developer in Nepal, and who creates the best websites? A 10-point checklist, questions to ask, red flags and fair 2026 prices in NPR.",
+    primaryKeyword: "best web developer in Nepal",
+    published: "2026-12-22",
+    readingMinutes: 6,
+    related: ["web-development", "nextjs-development"],
+  },
+  {
+    slug: "cheap-website-nepal-worth-it",
+    title: "Is a cheap website in Nepal worth it? What NPR 10,000 to 20,000 really buys",
+    metaTitle: "Cheap Website in Nepal: Is It Worth It? (2026 Guide)",
+    description:
+      "What a cheap website in Nepal includes, when a low-cost site is worth it, warning signs of a bad deal, and a checklist for an affordable site.",
+    primaryKeyword: "cheap website in Nepal",
+    published: "2026-12-22",
+    readingMinutes: 6,
+    related: ["web-development", "local-seo"],
+  },
+  {
+    slug: "hire-web-developer-from-nepal",
+    title: "Hiring a web developer from Nepal: rates, time zone and how to vet",
+    metaTitle: "Hire a Web Developer from Nepal: Rates, Time Zone, Vetting",
+    description:
+      "A guide for clients abroad: what Nepali web developers charge, working with UTC+5:45, how to vet a developer, contracts, payment methods and common risks.",
+    primaryKeyword: "hire web developer from Nepal",
+    published: "2026-12-22",
+    readingMinutes: 6,
+    related: ["nextjs-development", "web-development"],
+  },
+  {
+    slug: "international-clients-web-developer-nepal",
+    title: "How Nepali web developers find international clients (and get paid)",
+    metaTitle: "Find International Clients as a Web Developer in Nepal",
+    description:
+      "Where Nepali web developers find clients abroad, how to stand out, typical rates, getting paid without PayPal, tax basics and time zones.",
+    primaryKeyword: "international clients for web developers in Nepal",
+    published: "2026-12-22",
+    readingMinutes: 6,
+    related: ["nextjs-development", "technical-seo"],
+  },
+  {
+    slug: "how-to-become-web-developer-nepal",
+    title: "How to become a web developer in Nepal: the 2026 roadmap",
+    metaTitle: "How to Become a Web Developer in Nepal (2026 Roadmap)",
+    description:
+      "A step-by-step roadmap to become a web developer in Nepal: what to learn, free resources, portfolio projects, salaries and how to become one of the best.",
+    primaryKeyword: "how to become a web developer in Nepal",
+    published: "2026-12-22",
+    readingMinutes: 7,
+    related: ["nextjs-development", "technical-seo"],
+  },
+  {
+    slug: "web-developer-challenges-nepal",
+    title: "8 struggles web developers face in Nepal, and how to handle them",
+    metaTitle: "Web Developer Struggles in Nepal: 8 Problems and Fixes",
+    description:
+      "The real problems web developers face in Nepal: low prices, late payments, getting paid from abroad, scope creep and trust, with a practical fix for each.",
+    primaryKeyword: "web developer challenges in Nepal",
+    published: "2026-12-22",
+    readingMinutes: 6,
+    related: ["web-development", "nextjs-development"],
+  },
+  {
+    slug: "uses-of-a-website",
+    title: "What is the use of a website? 10 uses for businesses in Nepal",
+    metaTitle: "What Is the Use of a Website? 10 Uses for Business (2026)",
+    description:
+      "What a website is, the 10 main uses of a website for a business, uses by website type, and what makes a website actually useful, with examples from Nepal.",
+    primaryKeyword: "use of website",
+    published: "2026-12-22",
+    readingMinutes: 6,
+    related: ["web-development", "ecommerce-development"],
+  },
+  {
+    slug: "why-website-is-important-for-business-nepal",
+    title: "Why a website is important for business in Nepal (2026)",
+    metaTitle: "Why a Website Is Important for Business in Nepal (2026)",
+    description:
+      "Why every business in Nepal needs a website in 2026: 7 reasons, website vs Facebook page, who needs one most, what to include and what it costs.",
+    primaryKeyword: "why website is important for business",
+    published: "2026-12-22",
+    readingMinutes: 6,
+    related: ["web-development", "local-seo"],
+  },
+  {
     slug: "esewa-khalti-integration-nextjs",
     title: "eSewa and Khalti integration in Next.js (2026): start, pay, verify",
     metaTitle: "eSewa & Khalti Integration in Next.js (2026 Guide)",

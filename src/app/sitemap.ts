@@ -23,7 +23,7 @@ const CHANGED: Record<string, string> = {
   "/work": "2026-12-03",
   "/work/real-estate-portal": "2026-11-28",
   "/work/hotel-pashupati-pos": "2026-11-28",
-  "/blog": "2026-11-28",
+  "/blog": "2026-12-22",
   "/work/ujjwal-rupakheti": "2026-11-27",
   "/work/apple-ball-college": "2026-12-03",
   "/work/thuprai-replica": "2026-12-03",
