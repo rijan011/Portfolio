@@ -17,7 +17,7 @@ const martian = Martian_Mono({ subsets: ["latin"], variable: "--font-martian", d
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Web Developer in Nepal, Websites from NPR 15,500`,
+    default: `${site.name} | Web Developer in Nepal, from NPR 15,500`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -30,12 +30,12 @@ export const metadata: Metadata = {
     url: site.url,
     siteName: site.name,
     locale: site.locale,
-    title: `${site.name} | Web Developer in Nepal, Websites from NPR 15,500`,
+    title: `${site.name} | Web Developer in Nepal, from NPR 15,500`,
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} | Web Developer in Nepal, Websites from NPR 15,500`,
+    title: `${site.name} | Web Developer in Nepal, from NPR 15,500`,
     description: site.description,
   },
   // Search Console / Bing Webmaster Tools ownership tags, set through env vars.

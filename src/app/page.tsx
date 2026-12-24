@@ -3,6 +3,7 @@ import Link from "next/link";
 import { site } from "@/content/site";
 import { homeFaq } from "@/content/faq";
 import { services } from "@/content/services";
+import { getPost } from "@/content/posts";
 import { featuredProjects, projects } from "@/content/projects";
 import { WorkCard } from "@/components/work/WorkCard";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -28,6 +29,25 @@ const philosophy = [
     title: "Honesty",
     text: "No guaranteed rankings and no invented numbers. You see what moved, what didn't, and what comes next.",
   },
+];
+
+// Guides linked from the homepage: the questions business owners in Nepal ask first.
+const homePosts = [
+  "website-cost-in-nepal",
+  "how-to-choose-best-web-developer-nepal",
+  "restaurant-website-nepal",
+  "custom-software-vs-ready-made-nepal",
+  "seo-cost-in-nepal",
+  "ai-search-nepal-2026",
+].map((slug) => getPost(slug)!);
+
+const amarGuides = [
+  { path: "/guides/pos-system-in-nepal", title: "POS system in Nepal: price and how to choose" },
+  { path: "/guides/kirana-shop-billing-software-nepal", title: "Billing software for a kirana or retail shop" },
+  { path: "/guides/hotel-management-software-nepal", title: "Hotel management software for small hotels" },
+  { path: "/guides/ird-approved-billing-software-nepal", title: "IRD-approved billing software: the rules" },
+  { path: "/guides/esewa-khalti-merchant-account", title: "How to open an eSewa or Khalti merchant account" },
+  { path: "/guides/com-np-domain-registration", title: "How to register a free .com.np domain" },
 ];
 
 export default function Home() {
@@ -205,6 +225,43 @@ export default function Home() {
                   </li>
                 ))}
               </ol>
+            </div>
+          </section>
+
+          {/* Guides: this site's blog, and Amar Tech's guides */}
+          <section aria-labelledby="guides-h" className="border-t border-line px-4 py-28 sm:px-8">
+            <div className="mx-auto max-w-7xl">
+              <h2 id="guides-h" className="max-w-4xl text-h1 font-light tracking-[-0.03em]">
+                Guides for businesses in Nepal
+              </h2>
+              <div className="mt-14 grid gap-16 lg:grid-cols-[1.6fr_1fr] lg:gap-20">
+                <div>
+                  <ul className="border-t border-line">
+                    {homePosts.map((p) => (
+                      <li key={p.slug} className="border-b border-line">
+                        <Link href={`/blog/${p.slug}`} className="group block py-6">
+                          <h3 className="text-xl font-normal transition-colors group-hover:text-terra">{p.title}</h3>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-10">
+                    <ButtonLink href="/blog">All guides</ButtonLink>
+                  </div>
+                </div>
+                <div>
+                  <h3 className="text-xl font-normal">Billing, payments and domains, from Amar Tech</h3>
+                  <ul className="mt-6 space-y-4 text-fg-dim">
+                    {amarGuides.map((g) => (
+                      <li key={g.path}>
+                        <a href={`${site.company.url}${g.path}`} className="underline decoration-line underline-offset-4 hover:text-fg hover:decoration-fg">
+                          {g.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             </div>
           </section>
 

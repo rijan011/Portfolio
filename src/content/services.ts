@@ -307,7 +307,7 @@ export const services: Service[] = [
     title: "Local SEO & Google Business Profile",
     short: "Rank in Google Maps and \"near me\" searches across Kathmandu and Nepal.",
     h1: "Local SEO in Nepal: get found on Google Maps",
-    metaTitle: "Local SEO Services in Nepal | Google Business Profile Optimization",
+    metaTitle: "Local SEO Services in Nepal | Google Business Profile Help",
     metaDescription:
       "Local SEO in Kathmandu, Lalitpur, Pokhara and across Nepal: Google Business Profile optimisation, reviews, citations and local pages that bring more calls.",
     primaryKeyword: "local SEO Nepal",

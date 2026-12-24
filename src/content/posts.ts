@@ -19,6 +19,28 @@ export type Post = {
 // The eSewa/Khalti guide is for developers: grade 7.8 accepted (ceiling 8) for API terms.
 export const posts: Post[] = [
   {
+    slug: "restaurant-website-nepal",
+    title: "Restaurant website in Nepal: what to include, cost and a one-month plan",
+    metaTitle: "Restaurant Website in Nepal: What to Include and Cost",
+    description:
+      "What a restaurant website in Nepal needs: a text menu, hours, map, photos and Google Maps setup. With 2026 prices, online order advice and a one-month plan.",
+    primaryKeyword: "restaurant website in Nepal",
+    published: "2026-12-25",
+    readingMinutes: 5,
+    related: ["web-development", "local-seo"],
+  },
+  {
+    slug: "custom-software-vs-ready-made-nepal",
+    title: "Custom software or ready-made software in Nepal: which should you buy?",
+    metaTitle: "Custom Software in Nepal vs Ready-Made: Which to Buy?",
+    description:
+      "When a Nepali business should buy ready-made software and when custom software is worth it: a comparison, 2026 costs in NPR, four questions and contract tips.",
+    primaryKeyword: "custom software in Nepal",
+    published: "2026-12-25",
+    readingMinutes: 5,
+    related: ["nextjs-development", "web-development"],
+  },
+  {
     slug: "how-to-choose-best-web-developer-nepal",
     title: "Who is the best web developer in Nepal? A 10-point checklist to choose one",
     metaTitle: "Best Web Developer in Nepal: How to Choose (2026 Checklist)",
