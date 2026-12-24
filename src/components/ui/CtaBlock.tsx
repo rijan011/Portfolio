@@ -7,15 +7,23 @@ import { ButtonLink } from "./ButtonLink";
 export function CtaBlock({
   title,
   related = [],
+  self,
 }: {
   title?: string;
   related?: string[];
+  /** Path of the current page, so it never links to itself. */
+  self?: string;
 }) {
   const rel = related.map(getService).filter((s) => !!s);
   // Guides on the same topics as the related services (internal links into the blog).
   const guides = posts
     .filter((p) => p.related.some((r) => related.includes(r)))
     .slice(0, 3);
+  // The two pages that matter most for each kind of work (one clear page per search).
+  const main = [
+    ...(related.some((r) => r.includes("seo") || r.includes("search")) ? [{ href: "/seo-expert-nepal", label: "SEO expert in Nepal" }] : []),
+    ...(related.some((r) => r.includes("development")) ? [{ href: "/full-stack-developer-nepal", label: "Full-stack developer in Nepal" }] : []),
+  ].filter((l) => l.href !== self);
   return (
     <section className="px-4 py-24 sm:px-8">
       <div className="glass mx-auto grid max-w-7xl gap-10 rounded-lg p-8 sm:p-14 lg:grid-cols-[1.4fr_1fr]">
@@ -41,6 +49,13 @@ export function CtaBlock({
                         className="block py-4 text-lg transition-colors hover:text-terra"
                       >
                         {s.title}
+                      </Link>
+                    </li>
+                  ))}
+                  {main.map((l) => (
+                    <li key={l.href} className="border-t border-line">
+                      <Link href={l.href} className="block py-4 text-lg transition-colors hover:text-terra">
+                        {l.label}
                       </Link>
                     </li>
                   ))}

@@ -70,6 +70,7 @@ export default function Home() {
                 </div>
                 <ul className="mt-8 flex flex-wrap gap-2">
                   {[
+                    `Founder, ${site.company.name}`,
                     `Senior Developer, ${site.experience.roles.find((r) => r.current)?.company}`,
                     `${site.experience.yearsBuilding} years building websites`,
                     `Student, ${site.education[0].institution}`,
@@ -112,7 +113,7 @@ export default function Home() {
                     Selected work
                   </BlurHeading>
                   <p className="mt-6 max-w-sm text-fg-dim">
-                    Real sites I&apos;ve built, recorded as they load and scroll, from the first screen to the footer.
+                    Real sites I&apos;ve built, recorded as they load and scroll.
                   </p>
                   <div className="mt-8">
                     <ButtonLink href="/work">{`All ${projects.length} projects`}</ButtonLink>
@@ -125,6 +126,32 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
+              </div>
+            </div>
+          </section>
+
+          {/* Amar Tech: Rijan's own company */}
+          <section aria-labelledby="amar-h" className="bg-night px-4 py-28 text-ivory sm:px-8 sm:py-36">
+            <div className="mx-auto grid max-w-7xl items-end gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
+              <h2 id="amar-h" className="font-serif text-[clamp(4rem,12vw,11rem)] leading-[0.85] tracking-[-0.02em] uppercase">
+                Amar Tech
+              </h2>
+              <div>
+                <p className="text-lead">
+                  This is the company I&apos;m starting in Nepal. It opens on {site.company.opens}, and its first product already works:
+                  Amar POS, billing and stock software for restaurants, hotels and shops.
+                </p>
+                <p className="mt-5 text-ivory/75">
+                  You can use Amar POS free until the opening day. After that, we want to build for farming, health, jobs and AI.
+                </p>
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <ButtonLink href={site.company.url} variant="light">
+                    Visit Amar Tech
+                  </ButtonLink>
+                  <a href={`${site.company.url}/pos/demo`} className="underline decoration-ivory/40 underline-offset-4 hover:decoration-ivory">
+                    Try the Amar POS demo
+                  </a>
+                </div>
               </div>
             </div>
           </section>

@@ -38,6 +38,12 @@ export function Footer() {
           <address className="not-italic">
             <p className="font-normal">{site.name}</p>
             <p className="mt-1 text-fg-dim">{site.role}</p>
+            <p className="mt-1 text-fg-dim">
+              Founder of{" "}
+              <a href={site.company.url} className="text-fg underline decoration-line underline-offset-4 hover:text-terra">
+                {site.company.name}
+              </a>
+            </p>
             <p className="mt-4 text-fg-dim">
               {site.location.city}, {site.location.country}
             </p>

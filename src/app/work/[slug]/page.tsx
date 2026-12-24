@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, projects } from "@/content/projects";
 import { getService } from "@/content/services";
+import { site } from "@/content/site";
 import { buildMetadata } from "@/lib/seo";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -70,9 +71,18 @@ export default async function CaseStudy({ params }: Props) {
           {p.url ? (
             <ButtonLink href={p.url}>Visit live site</ButtonLink>
           ) : (
-            <span className="chip">{p.practice ? "Practice build" : "Built, not public yet"}</span>
+            <span className="chip">{p.handedOver ? "Built by me, run by its own team" : p.status === "live" ? "Live" : p.practice ? "Practice build" : "Built, not public yet"}</span>
           )}
         </div>
+        {p.amarTech && (
+          <p className="mt-6 max-w-[60ch] text-fg-dim">
+            Built by Rijan Bhattarai, founder of{" "}
+            <a href={site.company.url} className="text-fg underline decoration-line underline-offset-4 hover:text-terra">
+              {site.company.name}
+            </a>
+            .
+          </p>
+        )}
       </PageHeader>
 
       {p.preview && (
@@ -93,7 +103,7 @@ export default async function CaseStudy({ params }: Props) {
           </div>
           <p className="mx-auto mt-4 max-w-7xl text-sm text-fg-faint">
             {p.preview.mobile
-              ? `Real recordings of the ${p.url ? "live" : "built"} site on a laptop and a phone, from the loading screen to the footer.`
+              ? `Real recordings of the ${p.status === "live" ? "live" : "built"} site on a laptop and a phone.`
               : "A real walkthrough of the app, recorded on a demo copy with made-up data (no real customer data)."}
           </p>
         </section>

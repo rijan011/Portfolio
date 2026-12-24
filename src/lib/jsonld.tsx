@@ -31,6 +31,7 @@ export const personSchema = (): Thing => ({
   description: site.bio,
   worksFor: [
     { "@id": ids.business },
+    { "@id": site.company.id },
     ...site.experience.roles
       .filter((r) => r.current)
       .map((r) => ({ "@type": "Organization", name: r.company, url: r.url })),
@@ -101,6 +102,17 @@ export const businessSchema = (): Thing => ({
   knowsAbout: ["Website design", "Web development", "E-commerce development", "eSewa and Khalti payment integration", "SEO", "Answer Engine Optimization", "Generative Engine Optimization"],
   founder: { "@id": ids.person },
   sameAs,
+});
+
+/** Amar Tech, linked to Rijan as founder. The same @id is used on the company's own site. */
+export const companySchema = (): Thing => ({
+  "@type": "Organization",
+  "@id": site.company.id,
+  name: site.company.name,
+  url: site.company.url,
+  logo: site.company.logo,
+  description: site.company.description,
+  founder: { "@id": ids.person },
 });
 
 /** Offer catalog for a set of packages (used on landing pages that sell a service). */
@@ -177,4 +189,4 @@ export const articleSchema = (a: { title: string; description: string; path: str
 });
 
 /** Site-wide graph rendered once in the root layout. */
-export const siteGraph = () => [personSchema(), websiteSchema(), businessSchema()];
+export const siteGraph = () => [personSchema(), websiteSchema(), businessSchema(), companySchema()];

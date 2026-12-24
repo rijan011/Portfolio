@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Landing, Section, Table } from "@/content/landings";
 import { getService } from "@/content/services";
 import { site } from "@/content/site";
@@ -74,6 +75,17 @@ export function Block({ s }: { s: Section }) {
               ))}
             </ul>
           )}
+          {s.links && (
+            <ul className="flex flex-wrap gap-x-6 gap-y-3 pt-2 text-base">
+              {s.links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-fg underline decoration-line underline-offset-4 hover:text-terra">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </section>
@@ -133,7 +145,7 @@ export function LandingTemplate({ page, crumbs }: { page: Landing; crumbs: Crumb
       ))}
 
       <Faq items={page.faqs} />
-      <CtaBlock related={page.relatedServices} />
+      <CtaBlock related={page.relatedServices} self={page.path} />
     </PageTransition>
   );
 }

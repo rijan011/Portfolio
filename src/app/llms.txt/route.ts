@@ -15,6 +15,7 @@ export function GET() {
     "",
     "## Facts",
     `- Experience: ${site.experience.yearsBuilding} years building websites, ${site.experience.yearsProfessional} years as a developer at companies.`,
+    `- Company: ${site.company.description} (${site.company.url})`,
     ...site.experience.roles.map((r) => `- ${r.current ? "Current role" : "Previous role"}: ${r.role} at ${r.company} (${r.url})`),
     ...site.education.map((e) => `- Education: ${e.status.toLowerCase()} at ${e.institution} (${e.alsoKnownAs}), ${e.city} (${e.url})`),
     ...site.credentials.map((c) => `- Credential: ${c}`),

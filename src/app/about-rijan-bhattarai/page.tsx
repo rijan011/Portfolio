@@ -11,9 +11,9 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { CtaBlock } from "@/components/ui/CtaBlock";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About Rijan Bhattarai | Web Developer & AEO/GEO Strategist",
+  title: "Rijan Bhattarai | Web Developer, Founder of Amar Tech",
   description:
-    "Who is Rijan Bhattarai? A full-stack web developer and AEO/GEO strategist in Kathmandu, Nepal, who builds affordable websites that get found on Google and AI.",
+    "Who is Rijan Bhattarai? A full-stack web developer and SEO in Kathmandu, Nepal, and founder of Amar Tech. See his story, work, skills and experience.",
   path: "/about-rijan-bhattarai",
   absolute: true,
   type: "profile",
@@ -45,7 +45,7 @@ export default function AboutPage() {
           url: absoluteUrl(PATH),
           name: `About ${site.name}`,
           mainEntity: { "@id": `${site.url}/#person` },
-          dateModified: "2026-11-27",
+          dateModified: "2026-12-25",
         }}
       />
       <PageHeader
@@ -78,6 +78,17 @@ export default function AboutPage() {
             <p>
               That&apos;s the work I do now: websites that are engineered to be found, and SEO that ships as real fixes in
               the code.
+            </p>
+            <p>
+              Now I&apos;m starting my own company,{" "}
+              <a href={site.company.url} className="text-fg underline decoration-line underline-offset-4 hover:text-terra">
+                Amar Tech
+              </a>
+              . Its first product is{" "}
+              <a href={`${site.company.url}/pos`} className="text-fg underline decoration-line underline-offset-4 hover:text-terra">
+                Amar POS
+              </a>
+              , which I first wrote for a hotel in Rautahat. The company opens on {site.company.opens}.
             </p>
           </div>
         </div>

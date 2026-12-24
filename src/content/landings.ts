@@ -17,6 +17,8 @@ export type Section = {
   body: string[];
   bullets?: string[];
   table?: Table;
+  /** Links shown under the section. */
+  links?: { label: string; href: string }[];
 };
 
 export type Landing = {
@@ -53,6 +55,18 @@ export const landings: Landing[] = [
     ],
     sections: [
       {
+        heading: "What have I built as a full-stack developer in Nepal?",
+        answer:
+          "I have built complete systems, from the database to the screen. The Hotel Pashupati POS runs orders, kitchen tickets, billing and stock for a hotel in Rautahat. The Real Estate Portal has buyer and agent accounts with an admin panel. Apple Ball College has a 3D campus, an admissions form and a staff admin.",
+        body: ["Each project has a page with a real recording, the problem, what I built and the tools I used."],
+        links: [
+          { label: "Hotel Pashupati POS", href: "/work/hotel-pashupati-pos" },
+          { label: "Real Estate Portal", href: "/work/real-estate-portal" },
+          { label: "Apple Ball College", href: "/work/apple-ball-college" },
+          { label: "All projects", href: "/work" },
+        ],
+      },
+      {
         heading: "What I build",
         body: ["Most projects fall into one of three shapes, and they all share the same standard. Each one is fast, accessible and easy for search engines to read."],
         bullets: [
@@ -88,15 +102,43 @@ export const landings: Landing[] = [
     group: "main",
     navLabel: "SEO expert in Nepal",
     h1: "SEO expert in Nepal who can also fix your website",
-    metaTitle: "SEO Expert in Nepal | Technical, Local & AI Search SEO",
+    metaTitle: "SEO Expert in Nepal | Local, Technical & AI SEO + Prices",
     metaDescription:
-      "SEO expert in Nepal who is also a full-stack developer: technical, local and AI search SEO from Kathmandu that turns Google rankings into calls and enquiries.",
+      "SEO expert in Nepal who is also a developer, so fixes get done. Local SEO from NPR 24,000 a month, audits from NPR 25,000, with clear monthly reports.",
     primaryKeyword: "SEO expert in Nepal",
+    checked: "2026-12-25",
+    packagesFrom: "local-seo",
     intro: [
       "Most SEO advice stops at a report, and then your developer has to make sense of it. They have to prioritise it and find time for it, and half of it never ships.",
       "As an SEO expert in Nepal who also writes code, I find what's holding your site back in Google and AI search. Then I fix it in the website myself, so you get one person, one plan and changes you can see in Search Console.",
     ],
     sections: [
+      {
+        heading: "What does an SEO expert in Nepal do?",
+        answer:
+          "An SEO expert in Nepal helps your business appear when people search on Google, Google Maps and AI tools like ChatGPT. The work covers your website's code and speed, the words on your pages, your Google Business Profile, and mentions on other sites. I do all four, and I make the website changes myself.",
+        body: [
+          "I'm Rijan Bhattarai, a developer and SEO in Kathmandu and the founder of Amar Tech. You talk to the person who does the work.",
+        ],
+        links: [
+          { label: "About me", href: "/about-rijan-bhattarai" },
+          { label: "Technical SEO", href: "/services/technical-seo" },
+          { label: "Local SEO", href: "/services/local-seo" },
+          { label: "AI search", href: "/seo-aeo-geo-services-nepal" },
+        ],
+      },
+      {
+        heading: "How can you check an SEO expert's work?",
+        answer:
+          "Check an SEO expert's own website first. Test its speed on a phone, read its page titles, and see whether it answers your question quickly. Then ask what they will change on your site in the first month, and who will make those changes.",
+        body: [
+          "You can test this site the same way, and open the projects I have built. For your own site, you keep full access to Search Console, so you can check every report yourself.",
+        ],
+        links: [
+          { label: "See my projects", href: "/work" },
+          { label: "What an SEO audit covers", href: "/services/technical-seo" },
+        ],
+      },
       {
         heading: "How I approach SEO",
         body: [
@@ -123,12 +165,23 @@ export const landings: Landing[] = [
           "Each month you get a short report in plain language on what changed and what moved in rankings and enquiries. It also says what's next, so you'll always know what you're paying for.",
         ],
       },
+      {
+        heading: "Can you hire me remotely?",
+        answer:
+          "Yes, I work remotely with businesses and agencies in Nepal and abroad. A remote technical SEO audit covers how Google crawls and indexes your site, Core Web Vitals, structured data, redirects and internal links. Audits start at NPR 25,000, and I can make the fixes in your codebase myself or work beside your developers.",
+        body: ["I also handle site moves and redesigns, and white-label work for agencies."],
+        links: [
+          { label: "SEO price in Nepal", href: "/blog/seo-cost-in-nepal" },
+          { label: "All packages", href: "/pricing" },
+        ],
+      },
     ],
     faqs: [
-      { q: "How much does SEO cost in Nepal?", a: "SEO in Nepal usually costs NPR 15,000 to 75,000+ per month depending on competition and scope. One-off technical audits start around NPR 25,000, and my packages are on the pricing page." },
+      { q: "How much does SEO cost in Nepal?", a: "SEO in Nepal usually costs NPR 25,000 to 1,00,000 a month, depending on competition and scope. My local SEO starts at NPR 24,000 a month and a one-time technical audit is NPR 25,000." },
       { q: "How long does SEO take to work?", a: "Technical fixes can show results within weeks, but competitive keywords tend to take 3 to 6 months of steady work. Anyone who promises you guaranteed #1 rankings is guessing." },
       { q: "Can you guarantee first-page rankings?", a: "No, and no one can truly promise that, because Google controls the rankings. What I do guarantee is clear work, open reporting and fixes based on data." },
       { q: "Do you work with businesses outside Kathmandu?", a: "Yes, I work with businesses across Nepal and in other countries, and all the work can be done remotely." },
+      { q: "Which platforms do you work on?", a: "Next.js and React are my specialty, plus Node.js back ends, WordPress and static sites." },
     ],
     relatedServices: ["technical-seo", "local-seo", "ai-search-optimization"],
   },
@@ -139,7 +192,7 @@ export const landings: Landing[] = [
     h1: "Best web developer in Nepal: how to choose, and why clients pick Rijan",
     metaTitle: "Best Web Developer in Nepal (2026) | How to Choose + Proof",
     metaDescription:
-      "Looking for the best web developer in Nepal? 7 checks to compare anyone, plus 7 real projects, public prices from NPR 15,500 and 95+ mobile speed scores.",
+      "Looking for the best web developer in Nepal? 7 checks to compare anyone, plus 11 real projects, public prices from NPR 15,500 and 95+ mobile speed scores.",
     primaryKeyword: "best web developer in Nepal",
     checked: "2026-11-26",
     packagesFrom: "web-development",
@@ -165,7 +218,7 @@ export const landings: Landing[] = [
           caption: "Seven checks for the best web developer in Nepal, with Rijan's proof",
           head: ["Check", "What to ask for", "My proof"],
           rows: [
-            ["Real projects", "Links to live sites they built", "7 projects I built on the Work page, most recorded as they load and run"],
+            ["Real projects", "Links to live sites they built", "11 projects I built on the Work page, most recorded as they load and run"],
             ["Mobile speed", "A Google PageSpeed (Lighthouse) score on mobile", "This site scores 91 to 96 on mobile, and 100 for SEO and accessibility"],
             ["Clear price", "A fixed price in NPR before work starts", "Public packages from NPR 15,500, paid once"],
             ["Ownership", "Code, domain and hosting in your name", "Everything is set up in your name from day one"],
@@ -195,6 +248,11 @@ export const landings: Landing[] = [
           "Hotel Pashupati POS: orders, kitchen tickets, billing and reports for the hotel's staff",
         ],
         body: [],
+        links: [
+          { label: "See all projects", href: "/work" },
+          { label: "Hotel Pashupati", href: "/work/hotel-pashupati" },
+          { label: "Hotel Pashupati POS", href: "/work/hotel-pashupati-pos" },
+        ],
       },
       {
         heading: "How much does the best web developer in Nepal cost?",
@@ -317,7 +375,7 @@ export const landings: Landing[] = [
     group: "main",
     navLabel: "SEO, AEO & GEO services in Nepal",
     h1: "SEO, AEO and GEO services in Nepal: get found on Google and in AI answers",
-    metaTitle: "SEO, AEO & GEO Services in Nepal | Google + AI Search",
+    metaTitle: "AI SEO Expert in Nepal | SEO, AEO & GEO Services",
     metaDescription:
       "SEO, AEO and GEO services in Nepal: rank on Google and Google Maps, win featured answers and get cited by ChatGPT, Gemini and AI Overviews. From NPR 20,000.",
     primaryKeyword: "SEO AEO GEO services Nepal",
@@ -328,6 +386,16 @@ export const landings: Landing[] = [
       "I help Nepali businesses show up in all three places: the normal results (SEO), the direct answers (AEO) and the AI-written answers (GEO). It is one plan, because all three reward the same thing: clear, trusted, well-structured facts.",
     ],
     sections: [
+      {
+        heading: "Who is an AI SEO expert in Nepal?",
+        answer:
+          "An AI SEO expert in Nepal helps businesses get named and linked in answers from ChatGPT, Gemini, Perplexity and Google AI Overviews. The same person may be called an AEO expert or a GEO expert. I'm Rijan Bhattarai, a developer in Kathmandu, and I do this work together with normal SEO.",
+        body: ["The names differ, but the job is the same: clear facts, short answers and a site that AI tools can read."],
+        links: [
+          { label: "How AI search works in Nepal", href: "/blog/ai-search-nepal-2026" },
+          { label: "SEO expert in Nepal", href: "/seo-expert-nepal" },
+        ],
+      },
       {
         heading: "What is the difference between SEO, AEO and GEO?",
         answer:
@@ -444,6 +512,11 @@ export const landings: Landing[] = [
         answer:
           "We start with a short call or a meeting in the valley to understand your business. You then get preview links as the site is built, and we finish with a launch and a short training session. Most of our updates happen over WhatsApp and phone calls, in Nepali or English.",
         body: [],
+        links: [
+          { label: "Projects I have built", href: "/work" },
+          { label: "Website price in Nepal", href: "/blog/website-cost-in-nepal" },
+          { label: "SEO expert in Nepal", href: "/seo-expert-nepal" },
+        ],
       },
     ],
     faqs: [
@@ -741,43 +814,6 @@ export const landings: Landing[] = [
       { q: "Do you do white-label work for agencies?", a: "Yes, I can work under your agency's brand and inside your own tools and processes." },
     ],
     relatedServices: ["nextjs-development", "technical-seo"],
-  },
-  {
-    path: "/hire/seo-expert",
-    group: "hire",
-    navLabel: "Hire a remote SEO expert",
-    h1: "Hire a remote technical SEO expert who can ship the fixes",
-    metaTitle: "Hire a Remote SEO Expert | Technical SEO Consultant from Nepal",
-    metaDescription:
-      "Hire a remote SEO expert from Nepal who is also a developer: technical SEO audits, Core Web Vitals, migrations and AI search, implemented, not just reported.",
-    primaryKeyword: "hire SEO expert remote",
-    intro: [
-      "The usual problem with outsourced SEO isn't the advice, it's that nobody ever puts it into action. So the advice just sits in a backlog, and your traffic stays flat.",
-      "When you hire me as a remote SEO expert, you get a technical SEO and a full-stack developer in one person. I can audit your site, fix it in your codebase and report what changed. You can hire me directly, or I can work white-label for your agency.",
-    ],
-    sections: [
-      {
-        heading: "Typical engagements",
-        body: ["I offer short audits for a clear picture, or monthly retainers when you need me to own the technical work."],
-        bullets: [
-          "Technical SEO audit with prioritised, implementable fixes",
-          "Site migrations and redesigns without traffic loss",
-          "Core Web Vitals optimisation on JavaScript frameworks",
-          "AI search (GEO/AEO) visibility audits and programs",
-        ],
-      },
-      {
-        heading: "What does a remote technical SEO audit include?",
-        answer:
-          "A remote technical SEO audit covers how Google crawls and indexes your site, and your Core Web Vitals on real mobile data. It also checks structured data, redirects and internal links, and audits start at NPR 25,000. You get a short list of fixes ranked by impact, and I can make them in your codebase myself.",
-        body: ["For AI search, I also test how ChatGPT, Perplexity and Google AI Overviews describe your business today. Then I show you what to change so that they cite you."],
-      },
-    ],
-    faqs: [
-      { q: "Which platforms do you work on?", a: "Next.js and React are my specialty, plus Node.js back ends, WordPress and static sites." },
-      { q: "Can you work alongside our developers?", a: "Yes, I can write tickets your team can act on, review their pull requests, or implement the changes myself." },
-    ],
-    relatedServices: ["technical-seo", "ai-search-optimization"],
   },
 ];
 

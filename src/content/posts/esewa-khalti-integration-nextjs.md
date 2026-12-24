@@ -122,6 +122,10 @@ The status check URLs for testing and for live payments are in the table at the 
 
 The other statuses each need their own handling in your order code. `PENDING` means the buyer started the payment but never finished it on eSewa. `NOT_FOUND` means the eSewa session expired, and `CANCELED` means eSewa reversed the payment on its side. `AMBIGUOUS` means the payment is stuck in between, so hold the order and check again later.
 
+### What does AMBIGUOUS mean in eSewa?
+
+In eSewa, AMBIGUOUS means the payment is in a halt state: eSewa can't yet say if it succeeded or failed. Don't mark the order as paid, and don't ask the buyer to pay again straight away. Keep the order on hold and call the status API again until it returns a final status such as `COMPLETE` or `CANCELED`.
+
 ## Khalti ePayment integration in Next.js
 
 Khalti's ePayment API starts on your server, which makes it a little simpler than eSewa. You post the order to Khalti, get back a payment link, and redirect the buyer to it.

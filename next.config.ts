@@ -21,10 +21,10 @@ const legacy: Record<string, string> = {
   "/work/articles-platform": "/work",
   "/work/business-websites": "/work",
   "/work/trekking-travel-guides": "/work",
-  // Ektukra projects taken off the portfolio (2026-11-27).
-  "/work/unspoken-poetry": "/work",
-  "/work/storyteller-nepal": "/work",
-  "/work/ektukra-quotes-nepal": "/work",
+  // Quotes Nepal came back under a shorter address (2026-12-25).
+  "/work/ektukra-quotes-nepal": "/work/quotes-nepal",
+  // Merged: both pages competed for "SEO expert in Nepal" in Search Console (2026-12-25).
+  "/hire/seo-expert": "/seo-expert-nepal",
   // College project renamed (2026-12-03).
   "/work/green-peace-lincoln-college": "/work/apple-ball-college",
 };

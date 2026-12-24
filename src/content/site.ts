@@ -13,7 +13,7 @@ export const site = {
   /** The homepage <h1>: leads with the search term ("web developer in Nepal"), then the entity role. */
   homeH1: "Rijan Bhattarai: Web Developer in Nepal and AEO/GEO Strategist",
   /** One-line bio, copied word for word onto every profile so AI engines see one consistent entity. */
-  bio: "Rijan Bhattarai is a full-stack web developer and AEO/GEO strategist based in Kathmandu, Nepal. He has built websites for 4 years, works as a Senior Developer at Ektukra and studies at MIT College. He builds fast, affordable websites and gets Nepali businesses found on Google, Google Maps, ChatGPT and AI Overviews.",
+  bio: "Rijan Bhattarai is a full-stack web developer and AEO/GEO strategist based in Kathmandu, Nepal. He is the founder of Amar Tech, a technology company opening in 2027. He has built websites for 4 years, works as a Senior Developer at Ektukra and studies at MIT College. He builds fast, affordable websites and gets Nepali businesses found on Google, Google Maps, ChatGPT and AI Overviews.",
   promise: "I build websites that rank.",
   // From the live site's hero
   tagline: "Crafting digital experiences that inspire, engage and get found.",
@@ -47,6 +47,15 @@ export const site = {
     instagram: "https://www.instagram.com/r_i_j_a_n_01/",
     dribbble: "https://dribbble.com/rijanbhattarai",
     youtube: "https://www.youtube.com/@rijan-0",
+  },
+  /** Rijan's own company. `id` must match the Organization @id in the Amar Tech site's schema. */
+  company: {
+    name: "Amar Tech",
+    url: "https://amartech.rijanbhattarai.com.np",
+    id: "https://amartech.rijanbhattarai.com.np/#organization",
+    logo: "https://amartech.rijanbhattarai.com.np/logo.png",
+    opens: "14 April 2027",
+    description: "Amar Tech is a Nepali technology company founded by Rijan Bhattarai. It builds websites, apps and Amar POS, and opens on 14 April 2027.",
   },
   // Confirmed by Rijan on 2026-11-27. The old static site contradicted itself (a finished
   // 2018-2022 BSc at Tribhuvan University and "5 years" vs "current student"); AI answers

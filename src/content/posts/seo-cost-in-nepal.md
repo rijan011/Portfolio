@@ -1,4 +1,4 @@
-The SEO cost in Nepal usually falls between NPR 25,000 and NPR 1,00,000 a month in 2026. Some small local packages for a single shop or clinic start lower than that. The price depends on how competitive your keywords are, how much content you need, and who does the work.
+The SEO price in Nepal usually falls between NPR 25,000 and NPR 1,00,000 a month in 2026. Some small local packages for a single shop or clinic start lower than that. The price depends on how competitive your keywords are, how much content you need, and who does the work.
 
 **Short answer:** In 2026, **monthly SEO in Nepal costs about NPR 25,000 to NPR 50,000** for a small or local business. Competitive or ecommerce sites pay NPR 50,000 to NPR 1,00,000 or more. A one-time technical SEO audit costs about NPR 10,000 to NPR 50,000.
 
@@ -15,6 +15,20 @@ Published prices from Nepali agencies and freelancers fall into a few clear band
 | One-time technical audit | NPR 10,000 to 50,000 | Crawl, speed, indexing and schema review with a fix list |
 
 These ranges come from [Arjan KC's SEO vs PPC guide](https://arjankc.com.np/blog/seo-vs-ppc-nepal-comparison) and [WebsNP's 2026 SEO price guide](https://www.websnp.com/help/seo-price-in-nepal-2026). Both sources point out that headline prices are hard to compare unless you know the exact scope.
+
+## What do I charge for SEO?
+
+My SEO prices are public, so you can compare them with any quote. Local SEO starts at NPR 24,000 a month, and a one-time technical audit is NPR 25,000.
+
+| My package | Price | Main work |
+| --- | --- | --- |
+| Local SEO Starter | NPR 24,000 per month | Google Business Profile, 10 citations, 5 pages |
+| Local SEO Growth | NPR 39,000 per month | Starter plus 2 articles a month and a review plan |
+| Local SEO Dominate | NPR 64,000 per month | Growth plus link building and pages for each location |
+| Technical audit | NPR 25,000 once | Crawl, speed and schema review with a fix list |
+| Audit and fix | NPR 60,000 once | The audit, and I make the changes myself |
+
+You can read how I work on the [SEO expert in Nepal page](/seo-expert-nepal).
 
 ## What changes the price of SEO?
 

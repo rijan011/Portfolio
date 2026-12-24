@@ -36,6 +36,10 @@ export type Project = {
   partner?: boolean;
   /** A practice build (e.g. a replica of an existing site): on the Work page, not featured on the homepage. */
   practice?: boolean;
+  /** Built by Rijan, run by its own team: Work page only, no live link, never featured elsewhere. */
+  handedOver?: boolean;
+  /** Shown as work from the founder of Amar Tech, with a link to the company site. */
+  amarTech?: boolean;
 };
 
 const preview = (slug: string): Preview => ({
@@ -164,6 +168,7 @@ export const projects: Project[] = [
       label: "Hotel Pashupati POS · demo data",
     },
     relatedServices: ["nextjs-development", "web-development"],
+    amarTech: true,
   },
   {
     slug: "real-estate-portal",
@@ -190,6 +195,100 @@ export const projects: Project[] = [
       label: "Real Estate Buyer Portal · demo data",
     },
     relatedServices: ["web-development"],
+  },
+  {
+    slug: "unspoken-poetry",
+    title: "Unspoken Poetry",
+    client: "Unspoken Poetry, Nepal",
+    year: "2026",
+    kind: "Poetry platform",
+    summary:
+      "A home for Nepali poetry: poems on video, poet profiles, voice poems recorded by readers, events, and an admin where the team reviews and publishes everything.",
+    challenge:
+      "The old WordPress site was hard to extend, but its pages were already known to readers and to Google. The new platform had to keep the same look and web addresses, then add member accounts, voice recording and a proper review process.",
+    approach: [
+      "Moved the content across with a script: 46 poets, 62 poems, plus blogs, events and FAQs with their images and videos.",
+      "Rebuilt every page in Next.js on the same URLs, backed by an Express API and a MySQL database.",
+      "Added voice poems: a reader records in the browser, gives consent, and the poem goes live only after an editor approves it.",
+      "Built an admin with drafts, reviews, scheduling and staff roles, and connected YouTube so new uploads arrive as poem drafts.",
+    ],
+    stack: ["Next.js", "React", "Node.js", "Express", "MySQL"],
+    highlights: ["46 poets and 62 poems moved", "Same URLs as the old site", "Voice poems with review", "Search by topic and mood"],
+    status: "live",
+    handedOver: true,
+    preview: { ...preview("unspoken-poetry"), label: "Unspoken Poetry" },
+    relatedServices: ["nextjs-development", "technical-seo"],
+    amarTech: true,
+  },
+  {
+    slug: "storyteller-nepal",
+    title: "Storyteller Nepal",
+    client: "Storyteller Nepal",
+    year: "2026",
+    kind: "Storytelling platform",
+    summary:
+      "True stories told by people from every corner of Nepal: video stories, storyteller profiles, voice recordings, member accounts and a full admin.",
+    challenge:
+      "Stories arrive as videos, voice recordings and applications from people all over Nepal. The team needed one place to collect them, check them and publish them without calling a developer.",
+    approach: [
+      "Built the public site in Next.js with story pages, storyteller profiles, topics, playlists and search.",
+      "Let visitors record a story in the browser or apply to be a storyteller, with every recording kept private until it is approved.",
+      "Added a donation page with Fonepay and eSewa QR codes.",
+      "Moved the content from the earlier site, with redirects from old addresses, and gave staff an admin with roles, reviews and an SEO report.",
+    ],
+    stack: ["Next.js", "React", "Node.js", "Express", "MySQL"],
+    highlights: ["Record a story in the browser", "Member accounts", "Fonepay and eSewa QR donations", "Staff review before publishing"],
+    status: "live",
+    handedOver: true,
+    preview: { ...preview("storyteller-nepal"), label: "Storyteller Nepal" },
+    relatedServices: ["nextjs-development", "web-development"],
+    amarTech: true,
+  },
+  {
+    slug: "quotes-nepal",
+    title: "Quotes Nepal",
+    client: "Quotes Nepal",
+    year: "2026",
+    kind: "Nepali quotes platform",
+    summary:
+      "Nepali quotes by writer and topic, with a quote of the day, read-aloud audio, collections and search that works in Nepali and English.",
+    challenge:
+      "A quotes site needs thousands of pages that load fast and rank, in a script many tools handle badly. It also has to keep wrong attributions out, because misquoted writers are the common fault of sites like this.",
+    approach: [
+      "Built the site in Next.js on MySQL, with pages for every quote, writer, topic and collection.",
+      "Added a quote of the day that changes at midnight in Nepal, quotes read aloud, and image cards that draw Devanagari letters correctly.",
+      "Set up an editorial process where each quote has a status and a source check before it goes public.",
+      "Added structured data, a sitemap and an RSS feed, and an admin for quotes, reader submissions and adverts.",
+    ],
+    stack: ["Next.js", "React", "Node.js", "MySQL", "GSAP"],
+    highlights: ["Nepali and English", "Quotes read aloud", "Source checks before publishing", "Quote of the day archive"],
+    status: "live",
+    handedOver: true,
+    preview: { ...preview("quotes-nepal"), label: "Quotes Nepal" },
+    relatedServices: ["nextjs-development", "technical-seo"],
+    amarTech: true,
+  },
+  {
+    slug: "arko-studio",
+    title: "Arko Studio",
+    client: "Rebuild, not the live arko.com.np site",
+    year: "2026",
+    kind: "Studio booking website",
+    summary:
+      "A rebuild of a self-shoot photo studio's website with a working booking system: pick a package, a date and a free time, and see the price as you choose.",
+    challenge:
+      "A studio with one room can't take two bookings at the same hour. The site had to show only the times that are really free and never trust a price sent by the browser.",
+    approach: [
+      "Built a three-step booking flow with a live summary, and dates in both the Nepali (BS) and English calendars.",
+      "Wrote the booking rules on the server: no overlaps, no past dates, and the total calculated again before saving.",
+      "Added camera and lens rental, an inquiry form and a newsletter sign-up, with prices kept in one file so pages and bookings always agree.",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "SQLite", "Tailwind CSS"],
+    highlights: ["Three-step booking", "No double bookings", "BS and AD calendar", "Prices checked on the server"],
+    status: "built",
+    preview: { ...preview("arko-studio"), label: "Arko Studio rebuild" },
+    relatedServices: ["web-development", "nextjs-development"],
+    amarTech: true,
   },
   {
     slug: "thuprai-replica",
@@ -243,5 +342,7 @@ export const projects: Project[] = [
 
 /** Projects Rijan built himself (partner sites left out of counts and claims). */
 export const ownProjects = projects.filter((p) => !p.partner);
-export const featuredProjects = ownProjects.filter((p) => p.preview && !p.practice);
+/** Homepage picks: Rijan's own projects only, not handed-over work or rebuilds. */
+const HOME = ["hotel-pashupati", "hotel-pashupati-pos", "subina-aacharya", "apple-ball-college", "real-estate-portal"];
+export const featuredProjects = HOME.map((slug) => projects.find((p) => p.slug === slug)!);
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

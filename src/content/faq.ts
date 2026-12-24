@@ -7,6 +7,10 @@ export const homeFaq: QA[] = [
     a: "Rijan Bhattarai is a full-stack web developer and AEO/GEO strategist based in Kathmandu, Nepal. He builds fast, affordable websites and web apps, and gets businesses found on Google, Google Maps, ChatGPT and AI Overviews through SEO, AEO and GEO.",
   },
   {
+    q: "What is Amar Tech?",
+    a: "Amar Tech is the technology company I am starting in Nepal. It opens on 14 April 2027 and builds websites, apps and Amar POS, a billing and stock system for restaurants, hotels and shops. Amar POS is free to use until the opening day.",
+  },
+  {
     q: "Do you do both web development and SEO?",
     a: "Yes. That's the point. I build websites with search built into the code, and I fix SEO problems in existing sites myself instead of handing a report to another developer.",
   },

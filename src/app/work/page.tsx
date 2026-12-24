@@ -10,7 +10,7 @@ import { WorkCard } from "@/components/work/WorkCard";
 export const metadata: Metadata = buildMetadata({
   title: "Work & Case Studies",
   description:
-    "Websites and web apps by Rijan Bhattarai, recorded live: a hotel website and POS, a yoga membership site, a 3D college site and a bookstore replica.",
+    "Websites and web apps by Rijan Bhattarai, founder of Amar Tech: a hotel website and its POS, a yoga membership site, a 3D college site and more.",
   path: "/work",
 });
 
@@ -24,7 +24,7 @@ export default function WorkPage() {
         crumbs={[{ name: "Work", path: "/work" }]}
         title="Work"
         intro={[
-          "Every site below is a real recording: it loads, then scrolls from the first screen to the footer, so you can see the whole thing in motion. Pause any of them, open the case study, or visit the live site.",
+          "Every site below is a real recording: it loads, then scrolls down the page, so you can see it in motion. Pause any of them, open the case study, or visit the live site.",
         ]}
       />
 

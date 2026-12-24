@@ -38,6 +38,11 @@ const PROJECTS = [
   { slug: "ujjwal-rupakheti", url: "https://www.ujjwalrupakheti.com.np/" },
   // Renamed from Green Peace Lincoln College (2026-12-03); the source folder keeps its old name.
   { slug: "apple-ball-college", dir: process.env.ABC_DIST ?? "Green Peace Lincon College/dist", quality: "low" },
+  { slug: "unspoken-poetry", url: "https://unspoken.ektukra.com/", quality: "low", hold: 7, stopBefore: "ektukra" },
+  { slug: "storyteller-nepal", url: "https://storytellernepal.com/", quality: "low", stopBefore: "ektukra" },
+  { slug: "quotes-nepal", url: "https://quotesnepal.com/", stopBefore: "ektukra" },
+  // Rijan's rebuild, not the site at arko.com.np: record a production build of a copy (see README).
+  { slug: "arko-studio", url: process.env.ARKO_DEMO_URL ?? "http://localhost:5066/" },
   // App with a login: a scripted tour instead of a scroll. Point it at a DEMO copy (see README).
   { slug: "hotel-pashupati-pos", url: process.env.POS_DEMO_URL ?? "http://localhost:3104/login", tour: "tours/hotel-pashupati-pos.mjs", devices: ["desktop"] },
   { slug: "real-estate-portal", url: process.env.REAL_DEMO_URL ?? "http://localhost:5099/register", tour: "tours/real-estate-portal.mjs", devices: ["desktop"] },
@@ -123,12 +128,35 @@ async function record(browser, url, kind, posterPath, project = {}) {
     await ctx.close();
     return { frames, height: d.viewport.height, duration: elapsed() };
   }
-  const holdUntil = Math.max(LOAD_HOLD, elapsed() + HERO_HOLD);
+  const holdUntil = Math.max(LOAD_HOLD, elapsed() + (project.hold ?? HERO_HOLD));
   while (elapsed() < holdUntil) await page.waitForTimeout(50);
   await page.screenshot({ path: posterPath, type: "jpeg", quality: 82 });
 
   // Scroll top to bottom with the mouse wheel at a steady speed.
-  const metrics = () => page.evaluate(() => ({ y: window.scrollY, max: document.documentElement.scrollHeight - window.innerHeight, h: document.documentElement.scrollHeight }));
+  // With `stopBefore`, the scroll ends just above the first visible text or logo that contains that word.
+  const metrics = () =>
+    page.evaluate((word) => {
+      const h = document.documentElement.scrollHeight;
+      let max = h - window.innerHeight;
+      if (word) {
+        const cap = (el) => {
+          const box = el.getBoundingClientRect();
+          if (box.width && box.height) max = Math.min(max, Math.max(0, box.top + window.scrollY - window.innerHeight - 60));
+        };
+        // Logos count too: images and links whose alt text, label or address contains the word.
+        for (const el of document.querySelectorAll("main img, footer img, footer a")) {
+          const own = [el.alt, el.title, el.getAttribute("aria-label"), el.getAttribute("src"), el.getAttribute("href")].join(" ").toLowerCase();
+          if (own.replaceAll(location.hostname, "").includes(word)) cap(el);
+        }
+        const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        while (walk.nextNode()) {
+          const n = walk.currentNode;
+          if (!n.textContent.toLowerCase().includes(word) || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(n.parentElement.tagName)) continue;
+          cap(n.parentElement);
+        }
+      }
+      return { y: window.scrollY, max, h };
+    }, project.stopBefore ?? "");
   let m = await metrics();
   const seconds = Math.min(SCROLL_SECONDS.max, Math.max(SCROLL_SECONDS.min, m.max / (kind === "desktop" ? 650 : 900)));
   const tick = 0.04;

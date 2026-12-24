@@ -1,6 +1,6 @@
-The website cost in Nepal ranges from about NPR 15,000 to NPR 2,00,000 or more in 2026. A basic brochure site sits at the low end, and a custom online store sits at the top. Most small businesses spend between NPR 40,000 and NPR 1,20,000 for a professional site.
+The website cost in Nepal ranges from about NPR 8,000 to NPR 2,00,000 or more in 2026. A one-page site sits at the low end, and a custom online store sits at the top. Most small businesses spend between NPR 40,000 and NPR 1,20,000 for a professional site.
 
-**Short answer:** In 2026, **a professional business website in Nepal costs about NPR 40,000 to NPR 1,20,000**. A simple one-page or brochure site can cost NPR 15,000 to 40,000. Online stores start near NPR 40,000 for small catalogues and reach NPR 2,00,000 or more for custom builds.
+**Short answer:** In 2026, **a professional business website in Nepal costs about NPR 40,000 to NPR 1,20,000**. A one-page website costs about NPR 8,000 to 20,000, and a small brochure site NPR 15,000 to 40,000. Online stores start near NPR 40,000 for small catalogues and reach NPR 2,00,000 or more for custom builds.
 
 ## Website cost in Nepal by type of site (2026)
 
@@ -8,6 +8,7 @@ Prices published by Nepali developers and agencies fall into clear bands by type
 
 | Type of website | Typical price in Nepal (2026) | Typical timeline |
 | --- | --- | --- |
+| One-page website | NPR 8,000 to 20,000 | Up to 2 weeks |
 | Basic brochure site (1 to 5 pages) | NPR 15,000 to 40,000 | 1 to 2 weeks |
 | Professional business site (10+ pages) | NPR 55,000 to 1,20,000 | 3 to 6 weeks |
 | Small online store | NPR 40,000 to 1,50,000 | 3 to 6 weeks |
@@ -15,6 +16,12 @@ Prices published by Nepali developers and agencies fall into clear bands by type
 | Custom Next.js or Laravel store or app | NPR 2,00,000 to 8,00,000+ | 2 to 4 months |
 
 These figures come from [WebsNP's ecommerce cost guide](https://www.websnp.com/help/ecommerce-website-cost-nepal-2026) and [Arjan KC's website cost guide](https://www.arjankc.com.np/blog/website-development-cost-nepal). Each guide defines its packages a little differently, so compare the scope and not only the price.
+
+## What is a normal price for a one-page or business website?
+
+A normal price for a one-page website in Nepal is NPR 8,000 to 20,000. A normal price for a small business website is NPR 15,000 to 40,000, and a larger one with ten or more pages costs NPR 55,000 to 1,20,000.
+
+My own prices are fixed and paid once: NPR 15,500 for one page and NPR 26,500 for five pages. The [website cost calculator](/tools/website-cost-calculator) gives you a figure in four questions, and the [developer in Kathmandu page](/web-developer/kathmandu) explains how we would work together.
 
 ## What pushes the price of a website up?
 
