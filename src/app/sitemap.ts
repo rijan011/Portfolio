@@ -4,6 +4,7 @@ import { services } from "@/content/services";
 import { landings } from "@/content/landings";
 import { projects } from "@/content/projects";
 import { posts } from "@/content/posts";
+import { toolList } from "@/content/tools";
 
 // lastmod must be the date a page's content really changed, or Google learns to ignore it.
 // Default: the site launch. Add a path here whenever its content changes.
@@ -28,11 +29,11 @@ const CHANGED: Record<string, string> = {
   "/services/local-seo": "2026-12-25",
   "/services/ai-search-optimization": "2026-11-28",
   "/pricing": "2026-11-28",
-  "/tools/website-cost-calculator": "2026-11-28",
+  "/tools": "2026-12-27",
   "/work": "2026-12-25",
   "/work/real-estate-portal": "2026-11-28",
   "/work/hotel-pashupati-pos": "2026-11-28",
-  "/blog": "2026-12-25",
+  "/blog": "2026-12-27",
   "/work/ujjwal-rupakheti": "2026-11-27",
   "/work/apple-ball-college": "2026-12-03",
   "/work/thuprai-replica": "2026-12-03",
@@ -47,7 +48,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     u("/services", 0.8),
     ...services.map((s) => u(`/services/${s.slug}`, 0.8)),
     u("/pricing", 0.8),
-    u("/tools/website-cost-calculator", 0.7),
+    u("/tools", 0.6),
+    ...toolList.map((t) => u(t.path, 0.7, t.updated)),
     u("/web-developer", 0.8),
     ...landings.filter((l) => l.group === "locations").map((l) => u(l.path, 0.8)),
     ...landings.filter((l) => l.group === "industries" || l.group === "hire").map((l) => u(l.path, 0.7)),

@@ -3,6 +3,7 @@ import { services } from "@/content/services";
 import { landings } from "@/content/landings";
 import { posts } from "@/content/posts";
 import { projects } from "@/content/projects";
+import { toolList, tools } from "@/content/tools";
 
 // Plain-text site guide for AI assistants (https://llmstxt.org).
 export function GET() {
@@ -28,6 +29,10 @@ export function GET() {
     `- [Pricing](${site.url}/pricing): packages in NPR and USD`,
     `- [Website cost calculator](${site.url}/tools/website-cost-calculator): free NPR estimate based on the published packages`,
     `- [Contact](${site.url}/contact)`,
+    "",
+    "## Free tools",
+    `- [All free tools](${site.url}/tools)`,
+    ...toolList.filter((t) => t !== tools.cost).map((t) => `- [${t.navLabel}](${site.url}${t.path}): ${t.short}`),
     "",
     "## Services",
     `- [All services](${site.url}/services)`,

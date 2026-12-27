@@ -209,6 +209,30 @@ export const posts: Post[] = [
     lang: "ne",
     related: ["local-seo"],
   },
+  // Newer posts can go at the end: the blog page sorts by date, and "Related guides" shows the
+  // first matches in this list, so adding here leaves the links on existing pages unchanged.
+  {
+    slug: "website-down-what-to-do",
+    title: "Website down? What to do, step by step, for owners in Nepal",
+    metaTitle: "Website Down? What to Do: Steps for Owners in Nepal",
+    description:
+      "Website down? Find out if it is the domain, the hosting, a hack or just your internet, then fix it. Covers expired .com names and .com.np reverification.",
+    primaryKeyword: "website down what to do",
+    published: "2026-12-27",
+    readingMinutes: 4,
+    related: ["web-development", "technical-seo"],
+  },
+  {
+    slug: "website-handover-checklist",
+    title: "Website handover checklist: what to get from your developer",
+    metaTitle: "Website Handover Checklist: What to Get Before You Pay",
+    description:
+      "A website handover checklist for business owners in Nepal: every login, file and document to collect from your developer before you make the final payment.",
+    primaryKeyword: "website handover checklist",
+    published: "2026-12-27",
+    readingMinutes: 4,
+    related: ["web-development"],
+  },
 ];
 
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);

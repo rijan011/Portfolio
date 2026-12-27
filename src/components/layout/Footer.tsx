@@ -106,6 +106,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/tools" className={linkCls}>
+                  Free tools
+                </Link>
+              </li>
+              <li>
                 <Link href="/cheap-website-builder-nepal" className={linkCls}>
                   Affordable websites
                 </Link>

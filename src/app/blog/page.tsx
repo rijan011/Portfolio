@@ -14,6 +14,8 @@ export const metadata: Metadata = buildMetadata({
 
 const fmt = (d: string) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
+const newestFirst = [...posts].sort((a, b) => b.published.localeCompare(a.published));
+
 export default function BlogIndex() {
   return (
     <PageTransition>
@@ -27,7 +29,7 @@ export default function BlogIndex() {
       />
       <section aria-label="Articles" className="px-4 sm:px-8">
         <ul className="mx-auto max-w-7xl border-t border-line">
-          {posts.map((p) => (
+          {newestFirst.map((p) => (
             <li key={p.slug} className="border-b border-line" lang={p.lang === "ne" ? "ne" : undefined}>
               <Link href={`/blog/${p.slug}`} className="group grid gap-3 py-10 md:grid-cols-[1fr_2fr] md:gap-10">
                 <p className="text-sm text-fg-faint">

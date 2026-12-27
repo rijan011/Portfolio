@@ -63,6 +63,8 @@ export function esewaFields(order: { id: string; amount: number }) {
 }
 ```
 
+To check your output, compare it with my [eSewa signature tester](/tools/esewa-signature-generator), which uses the public test key.
+
 Every field must be sent, so send `0` for tax and charges you do not use. The `total_amount` must equal the amount plus tax, service charge and delivery charge. The docs also allow up to three optional `properties[name]` fields if you want to pass extra data.
 
 ### Send the buyer to eSewa
