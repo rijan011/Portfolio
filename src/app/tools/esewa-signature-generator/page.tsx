@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { site } from "@/content/site";
 import { tools } from "@/content/tools";
 import { buildMetadata } from "@/lib/seo";
 import { ToolPage } from "@/components/tools/ToolPage";
@@ -70,7 +71,7 @@ const signature = createHmac("sha256", process.env.ESEWA_SECRET_KEY)
               </pre>
               <p>
                 The full flow, with the status check and Khalti, is in my guide to{" "}
-                <Link href="/blog/esewa-khalti-integration-nextjs">eSewa and Khalti integration in Next.js</Link>. The official reference is the{" "}
+                <Link href="/blog/esewa-khalti-integration-nextjs">eSewa and Khalti integration in Next.js</Link>. You need your own account to go live: here is <a href={`${site.company.url}/guides/esewa-khalti-merchant-account`}>how to open an eSewa or Khalti merchant account</a>. The official reference is the{" "}
                 <a href="https://developer.esewa.com.np/pages/Epay">eSewa ePay documentation</a>. This page is not made by or connected to eSewa.
               </p>
             </>

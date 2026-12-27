@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { site } from "@/content/site";
 import { tools } from "@/content/tools";
 import { buildMetadata } from "@/lib/seo";
 import { ToolPage } from "@/components/tools/ToolPage";
@@ -72,6 +73,10 @@ export default function Page() {
                 <li>Shop: beside the eSewa or Fonepay QR code, but clearly apart, so nobody scans the wrong one.</li>
                 <li>Clinic or salon: at the front desk.</li>
               </ul>
+              <p>
+                Running a restaurant? The Amar Tech guide to <a href={`${site.company.url}/guides/restaurant-pos-setup`}>setting up a restaurant POS</a> covers tables, kitchen tickets and
+                bills.
+              </p>
               <p>Let the card do the asking. Google&apos;s rules say you shouldn&apos;t press customers to write a review while they are still on your premises.</p>
             </>
           ),

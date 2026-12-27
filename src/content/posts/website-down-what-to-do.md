@@ -25,7 +25,7 @@ Registrars have to send reminders about a month and a week before the date. If y
 
 ### Is a .com.np domain different?
 
-Yes. The registry says [.com.np domains do not expire](https://register.com.np/domain-reverification), so there is no yearly renewal. It does ask owners to verify their details from time to time. If your .com.np site has stopped, log in at register.com.np and look for a "Reverification State" on the domain, then check that the nameservers match your hosting.
+Yes. The registry says [.com.np domains do not expire](https://register.com.np/domain-reverification), so there is no yearly renewal. It does ask owners to verify their details from time to time. If your .com.np site has stopped, log in at register.com.np and look for a "Reverification State" on the domain, then check that the nameservers match your hosting. Amar Tech's [.com.np domain guide](https://amartech.rijanbhattarai.com.np/guides/com-np-domain-registration) explains the rules.
 
 ## If the hosting is the problem
 

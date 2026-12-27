@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { site } from "@/content/site";
 import { tools } from "@/content/tools";
 import { buildMetadata } from "@/lib/seo";
 import { ToolPage } from "@/components/tools/ToolPage";
@@ -57,6 +58,9 @@ export default function Page() {
               <p>Put the answers into a short written agreement with both names, the date and the payment stages. A clear email that both sides confirm is far better than a phone call.</p>
               <p>
                 Still choosing between people? My <Link href="/blog/how-to-choose-best-web-developer-nepal">10-point checklist for choosing a web developer</Link> covers how to check past work.
+              </p>
+              <p>
+                If the site will take orders, you also have to <a href={`${site.company.url}/guides/register-online-business-nepal`}>register the online business</a> with the Department of Commerce.
               </p>
             </>
           ),
